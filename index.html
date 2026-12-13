@@ -1,0 +1,899 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Complete Budget Travel Planner Bundle - Editable Live Page</title>
+<style>
+@page{size:A4;margin:11mm 12mm 12mm 12mm;
+ @bottom-center{content:"The Complete Budget Travel Planner Bundle  •  Plan smarter. Spend wisely. Travel more.";font-size:7.5pt;color:#8a94a6;font-family:'Noto Sans',sans-serif}
+ @bottom-right{content:counter(page);font-size:8pt;color:#8a94a6;font-family:'Noto Sans',sans-serif}}
+@page cover{margin:0;@bottom-center{content:none}@bottom-right{content:none}}
+*{box-sizing:border-box} body{font-family:'Noto Sans',sans-serif;color:#16233c;margin:0;font-size:10pt;line-height:1.35}
+.page{page-break-after:always} .page:last-child{page-break-after:auto}
+.cover{page:cover;height:297mm;background:#0a1f44;color:#fff;padding:22mm 18mm;position:relative}
+.cover .kicker{color:#ff6b35;font-weight:800;letter-spacing:3px;font-size:11pt}
+.cover h1{font-size:44pt;line-height:1.02;margin:10mm 0 5mm;font-weight:900}
+.cover h1 span{color:#ff6b35}
+.cover .promise{font-size:15pt;font-weight:700}
+.cover .sub{font-size:11.5pt;color:#c9d4ea;max-width:145mm;margin-top:4mm}
+.badges{margin:9mm 0}.badge{display:inline-block;background:#ff5a2e;color:#fff;font-weight:800;padding:3mm 5mm;border-radius:8mm;margin-right:3mm;font-size:10pt}
+.badge.alt{background:#fff;color:#0a1f44}
+.coverbox{background:#122c5c;border-left:5px solid #ff5a2e;padding:5mm 6mm;border-radius:3mm;margin-top:8mm}
+.coverbox b{color:#ffb59d}
+.foot{position:absolute;bottom:16mm;left:18mm;right:18mm;color:#9fb0cf;font-size:9.5pt;border-top:1px solid #2a4473;padding-top:4mm}
+.head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:4px solid #ff5a2e;padding-bottom:3mm;margin-bottom:4mm}
+.num{background:#0a1f44;color:#fff;font-weight:900;font-size:16pt;width:13mm;height:13mm;border-radius:3mm;text-align:center;line-height:13mm;flex:none}
+.head .tt{flex:1;margin-left:4mm} h2{margin:0;font-size:19pt;color:#0a1f44;line-height:1.1}
+.tag{color:#ff5a2e;font-weight:800;font-size:8.5pt;letter-spacing:1.6px;text-transform:uppercase}
+.intro{color:#46536b;margin:0 0 4mm;font-size:9.5pt}
+h3{color:#0a1f44;font-size:11pt;margin:4mm 0 2mm} h3 span{color:#ff5a2e}
+table{width:100%;border-collapse:collapse;margin:2mm 0 3mm}
+th{background:#0a1f44;color:#fff;text-align:left;padding:2mm 2.2mm;font-size:8.5pt}
+td{border:1px solid #d7deeb;padding:0 2.2mm;height:7.2mm;font-size:9pt;vertical-align:middle}
+tr:nth-child(even) td{background:#f4f7fc}
+td.fill{background:#fff7f3 !important;font-weight:700;color:#0a1f44}
+.grid{display:flex;gap:4mm}.col{flex:1}
+.field{margin-bottom:3mm}.field label{display:block;font-size:8pt;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#ff5a2e;margin-bottom:1mm}
+.line{border-bottom:1.6px solid #b9c4da;height:7mm}
+.box{border:1.6px solid #d7deeb;border-radius:3mm;padding:3.5mm 4mm;background:#fbfcfe}
+.box.coral{background:#fff3ee;border-color:#ffc9b5}.box.navy{background:#0a1f44;color:#fff;border:none}
+.box.navy b{color:#ffb59d}
+.check{list-style:none;padding:0;margin:1mm 0}.check li{min-height:5.2mm;padding:1.55mm 0 1.55mm 8mm;position:relative;border-bottom:1px dotted #d7deeb;font-size:9.5pt}
+.check li:before{content:"";position:absolute;left:0;top:1.6mm;width:4.2mm;height:4.2mm;border:1.8px solid #ff5a2e;border-radius:1mm;background:#fff}
+.tip{background:#fff3ee;border-left:4px solid #ff5a2e;padding:3mm 4mm;border-radius:2mm;font-size:9pt;margin-top:3mm}
+.tip b{color:#d63f14}
+.total td{background:#0a1f44 !important;color:#fff;font-weight:800}
+.small{font-size:8.5pt;color:#66738c}
+.toc td{height:8.6mm;font-size:10pt}.toc .n{font-weight:900;color:#ff5a2e;width:12mm;text-align:center}
+.stars{color:#ff5a2e;letter-spacing:2px}
+
+@page{size:A4;margin:0}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#16283d;background:#fff}
+.page{width:210mm;height:296.5mm;padding:16mm 17mm 14mm;page-break-after:always;position:relative;overflow:hidden;background:#fff}
+.page:last-child{page-break-after:auto}
+.kicker{color:#ff6b57;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:10pt;margin-bottom:4mm}
+h1{font-size:30pt;line-height:1.02;color:#0b2340;margin:0 0 5mm}
+h2{font-size:18.5pt;color:#0b2340;margin:6mm 0 2.5mm;line-height:1.15}
+h3{font-size:12.5pt;color:#0b2340;margin:4mm 0 1.5mm}
+p,li{font-size:11.5pt;line-height:1.65}
+p{margin:0 0 3mm}ul,ol{margin:0 0 3.5mm;padding-left:6mm}li{margin-bottom:2.2mm}
+.lead{font-size:14pt;line-height:1.5;color:#33475f}
+.rule{height:2.2mm;width:28mm;background:#ff6b57;border-radius:2mm;margin:5mm 0}
+.callout{background:#fff1ee;border-left:2mm solid #ff6b57;padding:4mm 5mm;border-radius:2mm;margin:4mm 0}
+.callout strong{color:#0b2340}.navybox{background:#0b2340;color:#fff;padding:5mm;border-radius:3mm;margin:4mm 0}
+.navybox h3,.navybox p,.navybox li{color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4mm}.card{border:1.2px solid #d7e0ea;border-top:2mm solid #ff6b57;border-radius:2.5mm;padding:4mm;background:#fbfcfe}
+.card h3{margin-top:0}.small{font-size:9pt;color:#5b6b7d}
+table{width:100%;border-collapse:collapse;margin:3mm 0 4mm;font-size:10.5pt;line-height:1.5}
+th{background:#0b2340;color:#fff;text-align:left;padding:2.6mm}td{border-bottom:1px solid #d7e0ea;padding:2.4mm;vertical-align:top}
+tr:nth-child(even) td{background:#f4f7fb}
+.check{list-style:none;padding-left:0}.check li{padding-left:8mm;position:relative}.check li:before{content:"☐";position:absolute;left:0;color:#ff6b57;font-weight:800}
+.num{counter-reset:n;list-style:none;padding-left:0}.num li{counter-increment:n;padding-left:11mm;position:relative;margin-bottom:3mm}
+.num li:before{content:counter(n);position:absolute;left:0;top:0;width:7mm;height:7mm;border-radius:50%;background:#ff6b57;color:#fff;font-weight:800;text-align:center;line-height:7mm}
+.foot{position:absolute;bottom:8mm;left:17mm;right:17mm;display:flex;justify-content:space-between;font-size:8pt;color:#8292a5;border-top:1px solid #e1e8f0;padding-top:2.5mm}
+.tag{display:inline-block;background:#ff6b57;color:#fff;font-weight:800;padding:1.6mm 3.5mm;border-radius:20mm;font-size:9pt;letter-spacing:.08em;text-transform:uppercase}
+/* cover */
+.cover{background:#0b2340;color:#fff;padding:18mm}
+.cover:before{content:"";position:absolute;width:120mm;height:120mm;border-radius:50%;background:#ff6b57;right:-55mm;top:-45mm;opacity:.95}
+.cover:after{content:"";position:absolute;width:80mm;height:80mm;border-radius:50%;border:3mm solid rgba(255,255,255,.18);right:-25mm;bottom:-35mm}
+.cover>*{position:relative;z-index:2}
+.cover .brand{font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:10pt}
+.cover h1{color:#fff;font-size:43pt;margin-top:22mm;max-width:150mm}
+.cover .sub{font-size:16pt;line-height:1.45;max-width:140mm;color:#dbe7f4}
+.cover .promise{margin-top:10mm;font-size:20pt;font-weight:800;color:#ffb0a4}
+.cover .meta{position:absolute;bottom:16mm;left:18mm;right:18mm;display:flex;justify-content:space-between;color:#c8d7e8;font-size:10pt}
+.plane{font-size:34pt;margin-top:8mm}
+.toc td:first-child{font-weight:800;color:#ff6b57;width:14mm}
+.script td:first-child{font-weight:800;color:#0b2340;width:22mm}
+
+@page{size:A4;margin:12mm}
+*{box-sizing:border-box} body{font-family:Arial,Helvetica,sans-serif;color:#16233C;max-width:860px;margin:0 auto;padding:28px 20px;line-height:1.55}
+h1{background:#0A1F44;color:#fff;padding:28px 28px 6px;margin:0;font-size:32px}
+.sub{background:#0A1F44;color:#FF8A70;font-weight:bold;padding:0 28px 24px;margin:0;border-bottom:6px solid #FF5A3C}
+h2{color:#0A1F44;border-bottom:3px solid #FF5A3C;padding-bottom:4px;margin-top:38px}
+h3{color:#0A1F44;margin:20px 0 6px} .tag{color:#D63F14;font-weight:bold}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px} th{background:#0A1F44;color:#fff;text-align:left;padding:8px;font-size:13px}
+td{border:1px solid #D7DEEB;padding:8px;min-height:22px;height:30px;vertical-align:top;font-size:14px}
+tr:nth-child(even) td{background:#F4F7FC}
+.check{list-style:none;padding:0} .check li{padding:6px 0 6px 30px;position:relative;border-bottom:1px dotted #D7DEEB}
+.check li:before{content:"";position:absolute;left:0;top:7px;width:15px;height:15px;border:2px solid #FF5A3C;border-radius:3px;background:#fff}
+.tip{background:#FFF3EE;border-left:4px solid #FF5A3C;padding:12px 14px;border-radius:4px}
+.settings{background:#F4F7FC;border:1px solid #D7DEEB;padding:10px 12px;border-radius:4px;font-size:14px}
+.weeks{line-height:2.1;letter-spacing:1px}
+@media print{section{page-break-inside:auto} h2{page-break-before:always} section:first-of-type h2{page-break-before:auto}}
+
+body{background:#eef2f7} .toolbar{position:sticky;top:0;z-index:99;background:#0a1f44;color:#fff;padding:14px 18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-family:Arial,sans-serif}
+.toolbar b{margin-right:auto} .toolbar button,.toolbar a{background:#ff5a2e;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer;text-decoration:none}
+.toolbar a{background:#fff;color:#0a1f44} .wrap{max-width:900px;margin:24px auto;background:#fff;padding:28px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+@media print{.toolbar{display:none} body{background:#fff} .wrap{box-shadow:none;margin:0;max-width:none;padding:0}}
+</style></head><body>
+<div class="toolbar"><b>Budget Travel Planner Bundle</b><a href="#part1">Do The Job</a><a href="#part2">Learn</a><a href="#part3">Keep Going</a><button onclick="window.print()">Print / Save PDF</button><button onclick="clearSaved()">Clear my edits</button></div>
+<div class="wrap" id="editable" contenteditable="true" spellcheck="true">
+<div contenteditable="false" style="background:#FF5A3C;color:#fff;font-family:Arial,sans-serif;padding:16px 20px;margin:0 0 24px;border-radius:8px;line-height:1.5"><b>How to use:</b> Click any text or empty space and type your trip details. Your edits save automatically on this device. Use Print / Save PDF to keep a copy.</div>
+<section id="part1"><div class="page cover">
+<div class="kicker">PRINTABLE &bull; EDITABLE &bull; DO THE JOB</div>
+<h1>BUDGET<br>TRAVEL<br><span>PLANNER</span><br>BUNDLE</h1>
+<div class="promise">Plan smarter. Spend wisely. Travel more.</div>
+<p class="sub">15 practical templates to plan the trip, control the money, and enjoy every day of it, without spending a fortune.</p>
+<div class="badges"><span class="badge">15 TEMPLATES</span><span class="badge alt">PRINT OR EDIT</span><span class="badge alt">A4 + US LETTER FRIENDLY</span></div>
+<div class="coverbox"><b>How to use this pack:</b> print the pages you need, or type straight into your editable copy. Start with Template 1, set your budget in Template 2, then track every spend as you go. One trip, one clear plan, no money surprises.</div>
+<div style="display:flex;gap:8mm;margin-top:9mm;color:#c9d4ea;font-size:9.5pt;line-height:1.9"><div>01 Itinerary<br>02 Budget Planner<br>03 Expense Tracker<br>04 Splitting Calculator<br>05 Daily Planner</div><div>06 Booking Tracker<br>07 Packing Checklist<br>08 Pre-Trip Checklist<br>09 Bucket List<br>10 Research Worksheet</div><div>11 Stay Comparison<br>12 Activities Planner<br>13 Emergency Contacts<br>14 Documents Checklist<br>15 Countdown Planner</div></div>
+<div class="foot">Product 1 &bull; DO THE JOB &bull; The Complete Budget Travel Planner Bundle</div></div><div class="page"><div class="head"><div class="num">★</div><div class="tt"><div class="tag">Start here</div><h2>Your 15 Templates</h2></div></div>
+<p class="intro">Tick each template off as you print or complete it. You do not need all 15 for every trip. Pick the ones your trip needs.</p>
+<table class="toc"><tr><th style="width:12mm">#</th><th>Template</th><th style="width:42mm">Your progress</th></tr><tr><td class="n">1</td><td><b>Editable Travel Itinerary Template</b></td><td>☐ Printed &nbsp; ☐ Done</td></tr><tr><td class="n">2</td><td><b>Travel Budget Planner</b></td><td>☐ Printed &nbsp; ☐ Done</td></tr><tr><td class="n">3</td><td><b>Trip Expense Tracker</b></td><td>☐ Printed &nbsp; ☐ Done</td></tr><tr><td class="n">4</td><td><b>Expense-Splitting Calculator</b></td><td>☐ Printed &nbsp; ☐ Done</td></tr><tr><td class="n">5</td><td><b>Daily Travel Planner</b></td><td>☐ Printed &nbsp; ☐ Done</td></tr><tr><td class="n">6</td><td><b>Flight and Accommodation Booking Tracker</b></td><td>☐ Printed &nbsp; ☐ Done</td></tr><tr><td class="n">7</td><td><b>Travel Packing Checklist</b></td><td>☐ Printed &nbsp; ☐ Done</td></tr><tr><td class="n">8</td><td><b>Pre-Trip Preparation Checklist</b></td><td>☐ Printed &nbsp; ☐ Done</td></tr><tr><td class="n">9</td><td><b>Travel Bucket List</b></td><td>☐ Printed &nbsp; ☐ Done</td></tr><tr><td class="n">10</td><td><b>Destination Research Worksheet</b></td><td>☐ Printed &nbsp; ☐ Done</td></tr><tr><td class="n">11</td><td><b>Travel Accommodation Comparison Sheet</b></td><td>☐ Printed &nbsp; ☐ Done</td></tr><tr><td class="n">12</td><td><b>Travel Activities and Attractions Planner</b></td><td>☐ Printed &nbsp; ☐ Done</td></tr><tr><td class="n">13</td><td><b>Travel Emergency Contacts Sheet</b></td><td>☐ Printed &nbsp; ☐ Done</td></tr><tr><td class="n">14</td><td><b>Travel Documents Checklist</b></td><td>☐ Printed &nbsp; ☐ Done</td></tr><tr><td class="n">15</td><td><b>Trip Countdown Planner</b></td><td>☐ Printed &nbsp; ☐ Done</td></tr></table>
+<div class="tip"><b>Budget rule that works:</b> decide your total first, then plan inside it. Every template in this pack points back to that one number.</div></div><div class="page"><div class="head"><div class="num">1</div><div class="tt"><div class="tag">Do The Job &bull; Template 1 of 15</div><h2>Editable Travel Itinerary Template</h2></div></div><p class="intro">Your whole trip on one page. Fill it in before you book, then keep a copy on your phone and one in your bag.</p>
+<div class="grid"><div class="col"><div class="field"><label>Destination</label><div class="line"></div></div><div class="field"><label>Travellers</label><div class="line"></div></div></div><div class="col"><div class="field"><label>Trip dates</label><div class="line"></div></div><div class="field"><label>Total trip budget</label><div class="line"></div></div></div></div>
+<table><tr><th>Day / Date</th><th>Where you sleep</th><th>Plan for the day</th><th>Booked? Cost</th></tr><tr><td class="fill">Day 1</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Day 2</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Day 3</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Day 4</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Day 5</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Day 6</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Day 7</td><td class=""></td><td class=""></td><td class=""></td></tr></table>
+<div class="grid"><div class="col"><h3><span>●</span> Must-do list</h3><ul class="check"><li>&nbsp;</li><li>&nbsp;</li><li>&nbsp;</li></ul></div>
+<div class="col"><h3><span>●</span> Free and low-cost wins</h3><ul class="check"><li>&nbsp;</li><li>&nbsp;</li><li>&nbsp;</li></ul></div></div>
+<div class="tip"><b>Money saver:</b> group sights by area. One neighbourhood per day cuts transport costs and wasted time.</div></div><div class="page"><div class="head"><div class="num">2</div><div class="tt"><div class="tag">Do The Job &bull; Template 2 of 15</div><h2>Travel Budget Planner</h2></div></div><p class="intro">Set the number before you spend it. A realistic budget is what lets you relax and enjoy the trip.</p>
+<div class="grid"><div class="col"><div class="field"><label>Destination</label><div class="line"></div></div><div class="field"><label>Trip dates</label><div class="line"></div></div></div><div class="col"><div class="field"><label>Travellers</label><div class="line"></div></div><div class="field"><label>Currency</label><div class="line"></div></div></div></div>
+<table><tr><th>Category</th><th>Planned</th><th>Booked / paid</th><th>Still to pay</th></tr><tr><td class="fill">Flights / transport to destination</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Accommodation</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Local transport</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Food and drink</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Activities and tickets</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Shopping and souvenirs</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Travel insurance</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Visas and fees</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Emergency buffer (10%)</td><td class=""></td><td class=""></td><td class=""></td></tr></table>
+<table><tr class="total"><td>TOTAL TRIP BUDGET</td><td></td><td></td><td></td></tr></table>
+<div class="grid"><div class="col box coral"><b>Daily spending limit</b><br><span class="small">Total budget ÷ trip days, minus prepaid costs</span><div class="line"></div></div>
+<div class="col box"><b>Save before you go</b><br><span class="small">Amount to save each week until departure</span><div class="line"></div></div></div>
+<div class="tip"><b>Keep the buffer.</b> The 10% emergency line is not spare cash. It is what stops one surprise from ruining the trip.</div></div><div class="page"><div class="head"><div class="num">3</div><div class="tt"><div class="tag">Do The Job &bull; Template 3 of 15</div><h2>Trip Expense Tracker</h2></div></div><p class="intro">Write every spend down the same day. Small leaks sink budgets, and this page catches them.</p>
+<div class="grid"><div class="col"><div class="field"><label>Destination</label><div class="line"></div></div><div class="field"><label>Trip budget</label><div class="line"></div></div></div><div class="col"><div class="field"><label>Currency</label><div class="line"></div></div><div class="field"><label>Daily limit</label><div class="line"></div></div></div></div>
+<table><tr><th>Date</th><th>What you paid for</th><th>Category</th><th>Paid by</th><th>Amount</th></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr></table>
+<div class="grid"><div class="col box"><b>Total spent so far</b><div class="line"></div></div>
+<div class="col box coral"><b>Budget left</b><div class="line"></div></div>
+<div class="col box"><b>Days left</b><div class="line"></div></div></div>
+<p class="small" style="margin-top:3mm">Categories: Stay &bull; Food &bull; Transport &bull; Activities &bull; Shopping &bull; Other. Print extra copies for longer trips.</p></div><div class="page"><div class="head"><div class="num">4</div><div class="tt"><div class="tag">Do The Job &bull; Template 4 of 15</div><h2>Expense-Splitting Calculator</h2></div></div><p class="intro">Split shared costs fairly, with no awkward maths at the end of the trip.</p>
+<h3><span>●</span> Worked example</h3>
+<table><tr><th>Expense</th><th>Paid by</th><th>Amount</th><th>Split between</th><th>Each owes</th></tr><tr><td class="fill">Hotel, 3 nights</td><td class="fill">Alex</td><td class="fill">$300</td><td class="fill">Alex, Sam, Jo</td><td class="fill">$100 each</td></tr><tr><td class="fill">Group dinner</td><td class="fill">Sam</td><td class="fill">$90</td><td class="fill">Alex, Sam, Jo</td><td class="fill">$30 each</td></tr><tr><td class="fill">Taxi to airport</td><td class="fill">Jo</td><td class="fill">$30</td><td class="fill">Alex, Sam, Jo</td><td class="fill">$10 each</td></tr></table>
+<div class="box navy"><b>Settle up:</b> Alex paid $300, owes $140 total, so Alex gets $160 back. Sam paid $90, owes $140, so Sam pays $50. Jo paid $30, owes $140, so Jo pays $110. Sam pays Alex $50 and Jo pays Alex $110. Done, fair, no arguments.</div>
+<h3><span>●</span> Your trip</h3>
+<table><tr><th>Expense</th><th>Paid by</th><th>Amount</th><th>Split between</th><th>Each owes</th></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr></table>
+<div class="grid"><div class="col"><h3><span>●</span> Who paid what in total</h3><table><tr><th>Name</th><th>Total paid</th></tr><tr><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td></tr></table></div>
+<div class="col"><h3><span>●</span> Who owes whom</h3><table><tr><th>From</th><th>To</th><th>Amount</th></tr><tr><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td></tr></table></div></div>
+<div class="tip"><b>Formula:</b> each person owes (shared total ÷ number of people). Whoever paid more than their share gets the difference back.</div></div><div class="page"><div class="head"><div class="num">5</div><div class="tt"><div class="tag">Do The Job &bull; Template 5 of 15</div><h2>Daily Travel Planner</h2></div></div><p class="intro">One page per day. Plan the morning, protect the budget, leave room to enjoy it.</p>
+<div class="grid"><div class="col"><div class="field"><label>Date</label><div class="line"></div></div><div class="field"><label>City / area</label><div class="line"></div></div></div><div class="col"><div class="field"><label>Today's budget</label><div class="line"></div></div><div class="field"><label>Weather</label><div class="line"></div></div></div></div>
+<table><tr><th>Time</th><th>Plan</th><th>Where</th><th>Cost</th></tr><tr><td class="fill">Morning</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Late morning</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Lunch</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Afternoon</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Evening</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Night</td><td class=""></td><td class=""></td><td class=""></td></tr></table>
+<div class="grid"><div class="col"><h3><span>●</span> Top 3 for today</h3><ul class="check"><li>&nbsp;</li><li>&nbsp;</li><li>&nbsp;</li></ul></div>
+<div class="col"><h3><span>●</span> Bookings today</h3><ul class="check"><li>&nbsp;</li><li>&nbsp;</li><li>&nbsp;</li></ul></div></div>
+<div class="grid"><div class="col box"><b>Spent today</b><div class="line"></div></div>
+<div class="col box coral"><b>Best moment today</b><div class="line"></div></div></div></div><div class="page"><div class="head"><div class="num">6</div><div class="tt"><div class="tag">Do The Job &bull; Template 6 of 15</div><h2>Flight and Accommodation Booking Tracker</h2></div></div><p class="intro">Every booking, code, and cancellation deadline in one place. Screenshot confirmations too.</p>
+<h3><span>●</span> Flights and transport</h3>
+<table><tr><th>Date</th><th>From → To</th><th>Airline / company</th><th>Booking ref</th><th>Cost</th></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr></table>
+<h3><span>●</span> Accommodation</h3>
+<table><tr><th>Check-in → out</th><th>Hotel / stay</th><th>Address</th><th>Booking ref</th><th>Cost</th></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr></table>
+<h3><span>●</span> Cancellation deadlines, do not miss these</h3>
+<table><tr><th>Booking</th><th>Free cancellation until</th><th>Refund if cancelled</th><th>Action needed</th></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr></table>
+<div class="tip"><b>Money saver:</b> book refundable options early, then keep checking prices. Rebook only if the saving beats any fee.</div></div><div class="page"><div class="head"><div class="num">7</div><div class="tt"><div class="tag">Do The Job &bull; Template 7 of 15</div><h2>Travel Packing Checklist</h2></div></div><p class="intro">Pack light, pack once, buy nothing twice. Tick items as they go in the bag.</p>
+<div class="grid"><div class="col"><div class="field"><label>Destination</label><div class="line"></div></div><div class="field"><label>Trip dates</label><div class="line"></div></div></div><div class="col"><div class="field"><label>Bag type</label><div class="line"></div></div><div class="field"><label>Weather expected</label><div class="line"></div></div></div></div>
+<div class="grid"><div class="col"><ul class="check"><li>Passport / ID</li><li>Wallet and cards</li><li>Phone and charger</li><li>Power bank</li><li>Travel adapter</li><li>Medicines</li><li>Toiletries</li><li>Sunscreen</li><li>Sunglasses</li><li>Reusable water bottle</li></ul></div><div class="col"><ul class="check"><li>Underwear and socks</li><li>Tops</li><li>Bottoms</li><li>Sleepwear</li><li>Comfortable walking shoes</li><li>Light jacket / layers</li><li>Swimwear</li><li>Hat</li><li>Laundry bag</li><li>Snacks for travel day</li></ul></div></div>
+<h3><span>●</span> Add your own</h3><div class="grid"><div class="col"><ul class="check"><li>&nbsp;</li><li>&nbsp;</li><li>&nbsp;</li></ul></div><div class="col"><ul class="check"><li>&nbsp;</li><li>&nbsp;</li><li>&nbsp;</li></ul></div></div>
+<div class="tip"><b>Carry-on rule:</b> medicines, chargers, one change of clothes, and valuables never go in checked luggage.</div></div><div class="page"><div class="head"><div class="num">8</div><div class="tt"><div class="tag">Do The Job &bull; Template 8 of 15</div><h2>Pre-Trip Preparation Checklist</h2></div></div><p class="intro">Work backwards from departure day. Nothing important left to the last night.</p>
+<h3><span>●</span> 4+ weeks before</h3><div class="grid"><div class="col"><ul class="check"><li>Check passport expiry (6 months)</li><li>Check visa rules</li><li>Book flights and stay</li><li>Buy travel insurance</li></ul></div><div class="col"><ul class="check"><li>Set trip budget (Template 2)</li><li>Book must-do activities</li><li>Tell your bank you travel</li><li>Check vaccinations</li></ul></div></div>
+<h3><span>●</span> 1 week before</h3><div class="grid"><div class="col"><ul class="check"><li>Confirm all bookings</li><li>Download offline maps</li><li>Exchange some cash</li><li>Arrange pet / plant care</li></ul></div><div class="col"><ul class="check"><li>Pause deliveries</li><li>Charge power bank</li><li>Save documents offline</li><li>Check weather forecast</li></ul></div></div>
+<h3><span>●</span> Day before</h3><div class="grid"><div class="col"><ul class="check"><li>Pack using Template 7</li><li>Check in online</li><li>Set travel-day alarm</li><li>Empty fridge basics</li></ul></div><div class="col"><ul class="check"><li>Lock up and unplug</li><li>Share itinerary with family</li><li>Weigh your bag</li><li>Early night</li></ul></div></div>
+</div><div class="page"><div class="head"><div class="num">9</div><div class="tt"><div class="tag">Do The Job &bull; Template 9 of 15</div><h2>Travel Bucket List</h2></div></div><p class="intro">The trips you actually want, ranked. Dream first, then price the next one.</p>
+<table><tr><th>#</th><th>Place / experience</th><th>Why it matters to you</th><th>Est. cost</th><th>By when</th></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr></table>
+<div class="grid"><div class="col box coral"><b>Next trip I am saving for</b><div class="line"></div><div class="line"></div></div>
+<div class="col box"><b>Saving plan</b><br><span class="small">Amount per week × weeks = trip funded</span><div class="line"></div><div class="line"></div></div></div>
+<div class="tip"><b>Make it real:</b> pick one, price it with Template 2, and set a date. A bucket list with a date becomes a booking.</div></div><div class="page"><div class="head"><div class="num">10</div><div class="tt"><div class="tag">Do The Job &bull; Template 10 of 15</div><h2>Destination Research Worksheet</h2></div></div><p class="intro">Compare before you commit. The cheapest flight is not always the cheapest trip.</p>
+<div class="grid"><div class="col"><div class="field"><label>Destination</label><div class="line"></div></div><div class="field"><label>Best months to visit</label><div class="line"></div></div></div><div class="col"><div class="field"><label>Currency and rate</label><div class="line"></div></div><div class="field"><label>Language</label><div class="line"></div></div></div></div>
+<table><tr><th>Research point</th><th>What you found</th><th>Cost / note</th></tr><tr><td class="fill">Average hotel per night</td><td class=""></td><td class=""></td></tr><tr><td class="fill">Average meal cost</td><td class=""></td><td class=""></td></tr><tr><td class="fill">Airport to city transport</td><td class=""></td><td class=""></td></tr><tr><td class="fill">Getting around the city</td><td class=""></td><td class=""></td></tr><tr><td class="fill">Top free attractions</td><td class=""></td><td class=""></td></tr><tr><td class="fill">Must-book attractions</td><td class=""></td><td class=""></td></tr><tr><td class="fill">Safety notes</td><td class=""></td><td class=""></td></tr><tr><td class="fill">SIM / eSIM / Wi-Fi</td><td class=""></td><td class=""></td></tr></table>
+<div class="grid"><div class="col box"><b>Estimated total trip cost</b><div class="line"></div></div>
+<div class="col box coral"><b>Verdict: book it or skip it?</b><div class="line"></div></div></div></div><div class="page"><div class="head"><div class="num">11</div><div class="tt"><div class="tag">Do The Job &bull; Template 11 of 15</div><h2>Travel Accommodation Comparison Sheet</h2></div></div><p class="intro">Compare the full price, not the headline price. Fees and location change everything.</p>
+<div class="grid"><div class="col"><div class="field"><label>Destination</label><div class="line"></div></div><div class="field"><label>Dates</label><div class="line"></div></div></div><div class="col"><div class="field"><label>Guests</label><div class="line"></div></div><div class="field"><label>Max per night</label><div class="line"></div></div></div></div>
+<table><tr><th>Compare</th><th>Option A</th><th>Option B</th><th>Option C</th></tr><tr><td class="fill">Name / area</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Price per night</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Taxes and fees</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Total for stay</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Distance to centre</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Breakfast included?</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Free cancellation until</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Rating / reviews</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Your score /10</td><td class=""></td><td class=""></td><td class=""></td></tr></table>
+<div class="box coral"><b>Winner and why</b><div class="line"></div><div class="line"></div></div>
+<div class="tip"><b>Location maths:</b> a cheaper room far out can cost more in daily transport. Add transport before you decide.</div></div><div class="page"><div class="head"><div class="num">12</div><div class="tt"><div class="tag">Do The Job &bull; Template 12 of 15</div><h2>Travel Activities and Attractions Planner</h2></div></div><p class="intro">Mix paid highlights with free wins. That balance is how budget trips still feel rich.</p>
+<div class="grid"><div class="col"><div class="field"><label>Destination</label><div class="line"></div></div><div class="field"><label>Trip dates</label><div class="line"></div></div></div><div class="col"><div class="field"><label>Activities budget</label><div class="line"></div></div><div class="field"><label>Book-ahead deadline</label><div class="line"></div></div></div></div>
+<table><tr><th>Activity / attraction</th><th>Area</th><th>Cost</th><th>Book ahead?</th><th>Day planned</th><th>★ Priority</th></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr></table>
+<div class="grid"><div class="col"><h3><span>●</span> Free things to do</h3><ul class="check"><li>&nbsp;</li><li>&nbsp;</li><li>&nbsp;</li></ul></div>
+<div class="col"><h3><span>●</span> Rainy-day backups</h3><ul class="check"><li>&nbsp;</li><li>&nbsp;</li><li>&nbsp;</li></ul></div></div>
+<div class="tip"><b>Save here:</b> city passes only pay off if you visit enough included sights. Add up your list first.</div></div><div class="page"><div class="head"><div class="num">13</div><div class="tt"><div class="tag">Do The Job &bull; Template 13 of 15</div><h2>Travel Emergency Contacts Sheet</h2></div></div><p class="intro">Fill this in before you leave. Keep one copy in your bag, one photo on your phone.</p>
+<div class="grid"><div class="col"><div class="field"><label>Your name</label><div class="line"></div></div><div class="field"><label>Destination</label><div class="line"></div></div></div><div class="col"><div class="field"><label>Trip dates</label><div class="line"></div></div><div class="field"><label>Travel insurance policy no.</label><div class="line"></div></div></div></div>
+<table><tr><th>Contact</th><th>Name</th><th>Phone</th><th>Notes</th></tr><tr><td class="fill">Emergency contact at home</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Travel insurance helpline</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Hotel / accommodation</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Airline</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Bank (lost card line)</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Local emergency number</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Nearest embassy / consulate</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Doctor / medical</td><td class=""></td><td class=""></td><td class=""></td></tr></table>
+<div class="grid"><div class="col box"><b>Blood type / allergies</b><div class="line"></div></div>
+<div class="col box"><b>Medicines you take</b><div class="line"></div></div></div>
+<div class="tip"><b>Before you fly:</b> save these numbers in your phone with the country code, and share this sheet with someone at home.</div></div><div class="page"><div class="head"><div class="num">14</div><div class="tt"><div class="tag">Do The Job &bull; Template 14 of 15</div><h2>Travel Documents Checklist</h2></div></div><p class="intro">No document, no trip. Check expiry dates the day you book, not the day you pack.</p>
+<div class="grid"><div class="col"><ul class="check"><li>Passport (6+ months validity)</li><li>Visa / entry approval</li><li>Flight confirmations</li><li>Hotel confirmations</li><li>Travel insurance policy</li><li>Driving licence / IDP</li></ul></div><div class="col"><ul class="check"><li>Vaccination records</li><li>Bank cards (2, separate bags)</li><li>Emergency cash</li><li>Copies saved offline</li><li>Copies emailed to yourself</li><li>Booking references list</li></ul></div></div>
+<h3><span>●</span> Document details</h3>
+<table><tr><th>Document</th><th>Number</th><th>Expiry date</th><th>Where the copy is</th></tr><tr><td class="fill">Passport</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Visa</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Insurance policy</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="fill">Driving licence</td><td class=""></td><td class=""></td><td class=""></td></tr></table>
+<div class="tip"><b>Two-copy rule:</b> one copy on your phone, one in cloud storage or email. If the bag goes, the trip continues.</div></div><div class="page"><div class="head"><div class="num">15</div><div class="tt"><div class="tag">Do The Job &bull; Template 15 of 15</div><h2>Trip Countdown Planner</h2></div></div><p class="intro">Count down with a plan, not panic. One focus per week until departure day.</p>
+<div class="grid"><div class="col"><div class="field"><label>Destination</label><div class="line"></div></div><div class="field"><label>Departure date</label><div class="line"></div></div></div><div class="col"><div class="field"><label>Days to go</label><div class="line"></div></div><div class="field"><label>Savings goal</label><div class="line"></div></div></div></div>
+<table><tr><th>Countdown</th><th>Focus for the week</th><th>Done?</th></tr><tr><td class="fill">8 weeks to go</td><td class="fill">Book flights and stay</td><td class="fill">☐</td></tr><tr><td class="fill">7 weeks to go</td><td class="fill">Set budget, start saving</td><td class="fill">☐</td></tr><tr><td class="fill">6 weeks to go</td><td class="fill">Research destination (Template 10)</td><td class="fill">☐</td></tr><tr><td class="fill">5 weeks to go</td><td class="fill">Book activities and transfers</td><td class="fill">☐</td></tr><tr><td class="fill">4 weeks to go</td><td class="fill">Documents check (Template 14)</td><td class="fill">☐</td></tr><tr><td class="fill">3 weeks to go</td><td class="fill">Packing list and shopping gaps</td><td class="fill">☐</td></tr><tr><td class="fill">2 weeks to go</td><td class="fill">Confirm bookings, download maps</td><td class="fill">☐</td></tr><tr><td class="fill">1 weeks to go</td><td class="fill">Pack, check in, relax</td><td class="fill">☐</td></tr><tr><td class="fill">Departure day</td><td class="fill">Travel day: documents, charger, snacks, enjoy it</td><td class="fill">☐</td></tr></table>
+<div class="grid"><div class="col box"><b>Saved so far</b><div class="line"></div></div>
+<div class="col box coral"><b>Still to save</b><div class="line"></div></div></div>
+<div class="tip"><b>You are ready.</b> Plan smarter. Spend wisely. Travel more.</div></div></section>
+<section id="part2">
+
+<section class="page cover">
+<div class="brand">The Complete Budget Travel Planner Bundle</div>
+<div class="plane">✈</div>
+<h1>Plan smarter.<br>Spend wisely.<br>Travel more.</h1>
+<p class="sub">Product 2 · LEARN<br>The Budget Travel Planning Ebook and Guides</p>
+<div class="promise">Enjoy the trip. Keep the budget.</div>
+<div class="meta"><span>Printable · Editable · Practical</span><span>LEARN</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">Start here</div><h1>What is inside</h1><div class="rule"></div>
+<p class="lead">This guide teaches the decisions behind the templates. Use it once to plan well, then return to the checklist you need for each trip.</p>
+<table class="toc">
+<tr><td>01</td><td><strong>Budget Travel Planning Ebook</strong><br><span class="small">The core method: order, priorities and trade-offs.</span></td></tr>
+<tr><td>02</td><td><strong>Step-by-Step Guide to Planning a Trip</strong></td></tr>
+<tr><td>03</td><td><strong>How to Find Affordable Flights</strong></td></tr>
+<tr><td>04</td><td><strong>How to Find Affordable Accommodation</strong></td></tr>
+<tr><td>05</td><td><strong>How to Create a Realistic Travel Budget</strong></td></tr>
+<tr><td>06</td><td><strong>Research Destinations and Find Affordable Activities</strong></td></tr>
+<tr><td>07</td><td><strong>Avoid Common Travel Planning Mistakes</strong></td></tr>
+<tr><td>08</td><td><strong>Travel Safety and Preparation Guide</strong></td></tr>
+<tr><td>09</td><td><strong>Video Tutorial Script</strong><br><span class="small">Shot by shot: how to use the planner.</span></td></tr>
+<tr><td>10</td><td><strong>Editing and Customising Templates</strong><br><span class="small">Canva and Google Sheets instructions.</span></td></tr>
+</table>
+<div class="callout"><strong>How to use LEARN with DO THE JOB:</strong> read a section, then fill in the matching planner page while the decision is fresh. Do not complete every template first and plan later. The templates record decisions. This guide helps you make them.</div>
+<h2>You will need</h2>
+<ul class="check"><li>Your trip dates, or the widest date range you can travel</li><li>A total amount you are willing to spend</li><li>Your must-do list, kept short</li><li>The planner templates from this bundle</li></ul>
+<div class="foot"><span>LEARN · The Complete Budget Travel Planner Bundle</span><span>2</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">01 · Budget Travel Planning Ebook</div><h1>Budget travel is a planning skill</h1><div class="rule"></div>
+<p class="lead">A good budget trip is not the cheapest trip you can force together. It is a trip where your money goes to the parts you will remember, and stops leaking into the parts you will not.</p>
+<h2>Start with the trip you actually want</h2>
+<p>Before you search for anything, answer three questions in writing:</p>
+<ol class="num">
+<li><strong>What is this trip for?</strong> Rest, food, family, adventure, a celebration, seeing one place properly. One main purpose keeps every later choice honest.</li>
+<li><strong>What are your three must-dos?</strong> Name three experiences, places or meals. Protect these in the budget first.</li>
+<li><strong>What can be simple?</strong> A basic room, a packed lunch, a bus instead of a taxi, one paid attraction a day. Choose your simple things on purpose, before prices choose for you.</li>
+</ol>
+<h2>Spend on purpose, save on purpose</h2>
+<div class="grid">
+<div class="card"><h3>Worth paying for</h3><ul><li>Safe, well-located sleep</li><li>Your three must-dos</li><li>Transport that saves a whole day</li><li>Insurance and essential documents</li><li>One meal you will talk about later</li></ul></div>
+<div class="card"><h3>Usually safe to simplify</h3><ul><li>Room size and hotel extras</li><li>Paid tours you can walk yourself</li><li>Airport food and convenience buys</li><li>Souvenirs bought under pressure</li><li>Seeing every sight in the guidebook</li></ul></div>
+</div>
+<div class="callout"><strong>The rule:</strong> every saving should buy you something — an extra day, a must-do, or peace of mind. If a saving only makes the trip harder, it is not a saving.</div>
+<div class="foot"><span>Budget Travel Planning Ebook</span><span>3</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">01 · Core chapter</div><h1>Plan in the right order</h1><div class="rule"></div>
+<p class="lead">Most overspending happens because bookings happen in the wrong order. A cheap flight to the wrong airport, on the wrong dates, can cost more than it saves.</p>
+<h2>The order that protects your budget</h2>
+<ol class="num">
+<li><strong>Purpose and must-dos.</strong> Decide what the trip is for.</li>
+<li><strong>Total budget.</strong> Set the full amount, including spending money.</li>
+<li><strong>Dates and destination together.</strong> Flexibility in either one is where value hides.</li>
+<li><strong>Transport and stay, compared as a pair.</strong> Check both before paying for either.</li>
+<li><strong>Daily plan.</strong> Place must-dos first, then fill gaps with low-cost options.</li>
+<li><strong>Documents, safety and packing.</strong> Prepare early enough to fix problems cheaply.</li>
+</ol>
+<h2>Flexibility is your strongest tool</h2>
+<p>You do not need total flexibility. One flexible element helps: travel a day earlier or later, consider a nearby airport, stay in the next neighbourhood, or visit in the shoulder season either side of peak dates. Compare the full cost of each option, not the headline price.</p>
+<div class="grid">
+<div class="card"><h3>Flexible dates</h3><p>Search a range, not one day. Note the cheapest pattern, then check accommodation for those same dates before you book.</p></div>
+<div class="card"><h3>Flexible destination</h3><p>Keep two or three places that fit your purpose. Let total trip cost, not one flight price, decide.</p></div>
+</div>
+<div class="navybox"><h3>Before you pay for anything, ask</h3><p>What else does this choice force me to buy? Extra nights, transfers, baggage, meals, time off work. Add those costs first. Then decide.</p></div>
+<div class="foot"><span>Budget Travel Planning Ebook</span><span>4</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">01 · Core chapter</div><h1>Build the trip around your energy</h1><div class="rule"></div>
+<p class="lead">A packed itinerary looks good on paper and feels exhausting by day three. Tired travellers spend more: taxis, convenience food, skipped bookings, impulse comforts.</p>
+<h2>One anchor a day</h2>
+<p>Give each day one anchor: the main sight, activity or journey. Add one optional extra. Leave the rest open for wandering, rest and the things you discover there. Write the anchor into your itinerary template first.</p>
+<div class="grid">
+<div class="card"><h3>Arrival day</h3><p>Plan almost nothing. Get to your stay, buy water and basics, walk the neighbourhood, eat simply, sleep early. Protect day two.</p></div>
+<div class="card"><h3>Departure day</h3><p>Work backwards from your flight or train. Add check-out, travel to the airport, and buffer time. Book nothing that cannot be dropped.</p></div>
+</div>
+<h2>Group by area, not by wish list</h2>
+<p>Pin every place you want to see on a map. Group nearby pins into the same day. This cuts transport costs, walking back and forth, and the quiet stress of crossing a city twice.</p>
+<h2>Leave a budget buffer and a time buffer</h2>
+<ul>
+<li><strong>Money buffer:</strong> a contingency amount inside your total, for price changes and small surprises.</li>
+<li><strong>Time buffer:</strong> gaps between bookings so one delay does not break the day.</li>
+<li><strong>Energy buffer:</strong> one slow morning or free afternoon in every few days.</li>
+</ul>
+<div class="callout"><strong>Test your plan:</strong> read each day aloud. If it sounds like a work schedule, cut something. You are buying a trip, not proving stamina.</div>
+<div class="foot"><span>Budget Travel Planning Ebook</span><span>5</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">02 · Step-by-step guide</div><h1>Planning a trip, step by step</h1><div class="rule"></div>
+<p class="lead">Follow these eight steps in order. Each step ends with something written in your planner, so nothing lives only in your head or in open browser tabs.</p>
+<table>
+<tr><th>Step</th><th>Decision</th><th>Write it in</th></tr>
+<tr><td><strong>1</strong></td><td>Purpose, travellers, must-dos</td><td>Trip overview page</td></tr>
+<tr><td><strong>2</strong></td><td>Total budget and daily spending limit</td><td>Budget planner</td></tr>
+<tr><td><strong>3</strong></td><td>Destination shortlist and date range</td><td>Destination comparison</td></tr>
+<tr><td><strong>4</strong></td><td>Transport options, full cost compared</td><td>Flight / transport tracker</td></tr>
+<tr><td><strong>5</strong></td><td>Accommodation, location checked on a map</td><td>Accommodation tracker</td></tr>
+<tr><td><strong>6</strong></td><td>Day-by-day itinerary, one anchor a day</td><td>Travel itinerary template</td></tr>
+<tr><td><strong>7</strong></td><td>Documents, insurance, money, health prep</td><td>Pre-trip checklist</td></tr>
+<tr><td><strong>8</strong></td><td>Packing list and final confirmations</td><td>Packing checklist</td></tr>
+</table>
+<div class="callout"><strong>Work in short sessions.</strong> One step per sitting is enough. Stop when the step is written down, not when every option on the internet has been checked.</div>
+<h2>What “done” looks like</h2>
+<ul class="check"><li>Every booking has a confirmation saved in one place</li><li>Every day has one anchor and a rough spending limit</li><li>Your total still fits the budget you set in step 2</li><li>Someone at home knows your rough plan</li></ul>
+<div class="foot"><span>Step-by-Step Guide to Planning a Trip</span><span>6</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">02 · Steps 1–4</div><h1>Decide before you book</h1><div class="rule"></div>
+<h2>Step 1 · Purpose and must-dos</h2>
+<p>Write one sentence: “This trip is for ___.” Then list three must-dos and two nice-to-haves. If travelling with others, collect must-dos from everyone now. Agreeing later, mid-trip, costs more.</p>
+<h2>Step 2 · Total budget</h2>
+<p>Set one total for the whole trip, then split it into transport, stay, food, activities, local transport and contingency. Section 05 shows the method. Do not start booking until this exists.</p>
+<h2>Step 3 · Destination and dates</h2>
+<ul>
+<li>Shortlist two or three destinations that fit your purpose and season.</li>
+<li>Check weather patterns, local holidays and big events for your dates. Events raise prices and fill rooms.</li>
+<li>Check entry requirements early: passport validity, visas, vaccinations where relevant.</li>
+<li>Estimate total cost per destination, not flight cost alone.</li>
+</ul>
+<h2>Step 4 · Transport</h2>
+<p>Compare flights, trains and buses where they compete. For each option record: total price with baggage, departure and arrival times, transfers, journey length, and cost to reach your stay. The cheapest ticket with an expensive, late-night transfer is rarely the cheapest journey.</p>
+<div class="navybox"><h3>Decision rule</h3><p>Book transport only after you have seen accommodation prices for the same dates. Dates that save on flights can cost more in rooms.</p></div>
+<div class="foot"><span>Step-by-Step Guide to Planning a Trip</span><span>7</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">02 · Steps 5–8</div><h1>Book, build, prepare</h1><div class="rule"></div>
+<h2>Step 5 · Accommodation</h2>
+<p>Choose location before luxury. Stay where you can walk or ride cheaply to your anchors. Read recent reviews for cleanliness, noise, safety of the street at night, and whether photos match reality. Section 04 covers vetting.</p>
+<h2>Step 6 · Itinerary</h2>
+<ol>
+<li>Place arrival and departure logistics first.</li>
+<li>Add your three must-dos on separate days where possible.</li>
+<li>Group remaining sights by neighbourhood.</li>
+<li>Add one free or low-cost option per day.</li>
+<li>Mark anything that needs advance booking, and its cancellation terms.</li>
+</ol>
+<h2>Step 7 · Documents and money</h2>
+<ul class="check"><li>Passport valid for the period your destination requires</li><li>Visa or entry authorisation approved, if needed</li><li>Travel insurance in place from booking, not just departure</li><li>Cards checked for foreign use; bank notified if required</li><li>Copies of documents saved offline and shared with a trusted person</li></ul>
+<h2>Step 8 · Pack and confirm</h2>
+<p>Pack from your list, not from memory. Reconfirm bookings, check baggage rules, download offline maps and confirmations, and set out travel-day essentials in your hand luggage.</p>
+<div class="callout"><strong>Final check:</strong> open your itinerary template. Can you see, on one page, where you sleep each night and how you get there? If yes, you are ready.</div>
+<div class="foot"><span>Step-by-Step Guide to Planning a Trip</span><span>8</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">03 · Affordable flights</div><h1>Find flights without overpaying</h1><div class="rule"></div>
+<p class="lead">Flight prices move with demand, dates and how full the plane is. You cannot control the market. You can control when you search, how widely you compare, and what you count as the real price.</p>
+<h2>Five principles</h2>
+<ol class="num">
+<li><strong>Be flexible somewhere.</strong> Dates, airport, departure time or destination. One flexible element is enough to find better value.</li>
+<li><strong>Compare the full price.</strong> Fare plus baggage, seat selection if you need it, payment fees and airport transfers.</li>
+<li><strong>Check nearby airports.</strong> Then add the cost and time of getting from each airport to your stay.</li>
+<li><strong>Consider one-way combinations.</strong> Two one-way tickets, even with different airlines, sometimes beat a return. Check baggage and change rules for each.</li>
+<li><strong>Book when the price fits your budget.</strong> Waiting for a perfect price risks losing a good one. Your budget planner tells you what “good” means.</li>
+</ol>
+<h2>Timing, honestly</h2>
+<p>There is no magic booking day that works for every route. Prices generally rise as departure nears and seats fill, and peak dates cost more. Start watching early, set a price alert where available, and book when a fare fits your plan rather than gambling to the end.</p>
+<div class="callout"><strong>Avoid:</strong> searching one date, on one site, once, then booking in a panic. Wide first, then narrow.</div>
+<div class="foot"><span>How to Find Affordable Flights</span><span>9</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">03 · Flight search workflow</div><h1>Search wide, then narrow</h1><div class="rule"></div>
+<h2>The workflow</h2>
+<ol class="num">
+<li><strong>Start with a calendar view.</strong> Use a flight search engine’s date grid or flexible-date view to spot cheaper days in your range.</li>
+<li><strong>Try nearby airports</strong> at both ends of the journey.</li>
+<li><strong>Shortlist three options.</strong> Record them in your flight tracker with full costs.</li>
+<li><strong>Check the airline’s own site</strong> for the same flights. Booking direct can make changes and support simpler; compare the final total either way.</li>
+<li><strong>Read the fare rules</strong> before paying: baggage, changes, refunds, check-in requirements.</li>
+</ol>
+<table>
+<tr><th>Compare</th><th>Option A</th><th>Option B</th><th>Option C</th></tr>
+<tr><td>Fare</td><td></td><td></td><td></td></tr>
+<tr><td>Baggage needed</td><td></td><td></td><td></td></tr>
+<tr><td>Airport transfers</td><td></td><td></td><td></td></tr>
+<tr><td>Extra night forced?</td><td></td><td></td><td></td></tr>
+<tr><td><strong>True total</strong></td><td></td><td></td><td></td></tr>
+</table>
+<h2>Watch the hidden costs</h2>
+<ul>
+<li>Hand-luggage size and weight limits differ by airline. Measure your bag.</li>
+<li>Very early or late flights can force a taxi or an extra hotel night.</li>
+<li>Long layovers may need food, a lounge or a hotel. Price them in.</li>
+<li>Separate tickets on one journey are not protected if the first flight is late.</li>
+</ul>
+<div class="foot"><span>How to Find Affordable Flights</span><span>10</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">03 · Before you pay</div><h1>Flight booking checklist</h1><div class="rule"></div>
+<ul class="check">
+<li>Names match passports exactly, including middle names if required</li>
+<li>Dates and times checked, including overnight arrivals and date changes</li>
+<li>Airports confirmed — some cities have several, far apart</li>
+<li>Baggage allowance covers what you will actually pack</li>
+<li>Change and cancellation terms understood</li>
+<li>Transfer from arrival airport planned and priced</li>
+<li>Accommodation available and affordable for these dates</li>
+<li>Confirmation email saved; booking reference in your planner</li>
+</ul>
+<h2>After booking</h2>
+<ul>
+<li>Add check-in opening time to your calendar.</li>
+<li>Download the airline app or save the booking offline.</li>
+<li>Recheck baggage rules before packing, not at the airport.</li>
+<li>Watch for schedule-change emails and act on them promptly.</li>
+</ul>
+<div class="grid">
+<div class="card"><h3>When to choose the pricier flight</h3><p>Better times that save a hotel night, a direct route with children or tight connections, baggage included, or flexible terms when plans may change.</p></div>
+<div class="card"><h3>When to walk away</h3><p>The true total breaks your budget, arrival is late with no safe transfer, or fare rules make a likely change very expensive.</p></div>
+</div>
+<div class="callout"><strong>Remember:</strong> the flight is one line in the budget. A fare that saves a little but breaks the rest of the plan is not a bargain.</div>
+<div class="foot"><span>How to Find Affordable Flights</span><span>11</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">04 · Affordable accommodation</div><h1>Sleep well, spend less</h1><div class="rule"></div>
+<p class="lead">Accommodation is usually your second-largest cost. The goal is not the cheapest bed. It is a safe, clean, well-located base that does not eat your days in travel time.</p>
+<h2>Know your options</h2>
+<table>
+<tr><th>Type</th><th>Best for</th><th>Watch out for</th></tr>
+<tr><td><strong>Hotel</strong></td><td>Short stays, service, daily cleaning</td><td>Extras, resort or city taxes, small rooms</td></tr>
+<tr><td><strong>Guesthouse / B&amp;B</strong></td><td>Local advice, breakfast included</td><td>Limited reception hours, shared facilities</td></tr>
+<tr><td><strong>Apartment rental</strong></td><td>Groups, longer stays, cooking</td><td>Cleaning fees, check-in logistics, rules</td></tr>
+<tr><td><strong>Hostel (private room)</strong></td><td>Social base, kitchen, central areas</td><td>Noise, shared bathrooms, age policies</td></tr>
+<tr><td><strong>Staying with friends/family</strong></td><td>Lowest cost, local knowledge</td><td>Agree dates, costs and contributions clearly</td></tr>
+</table>
+<h2>Location beats luxury</h2>
+<p>A modest room you can walk from often beats a nicer room that needs paid transport twice a day. Map your anchors, then search stays near them or on one direct transit line. Check the walk at night, not only the distance.</p>
+<div class="callout"><strong>Kitchen access is a budget feature.</strong> Breakfasts, packed lunches and one simple dinner can fund a must-do experience.</div>
+<div class="foot"><span>How to Find Affordable Accommodation</span><span>12</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">04 · Vetting a stay</div><h1>Check before you book</h1><div class="rule"></div>
+<h2>Read reviews like an investigator</h2>
+<ul>
+<li>Read recent reviews first. Management and condition change.</li>
+<li>Look for repeated words: clean, noisy, safe, hot water, helpful, far.</li>
+<li>Ignore the single best and single worst review. Trust the pattern.</li>
+<li>Check photos from guests, not only the property’s own images.</li>
+<li>Search reviews for your concerns: stairs, lift, heating, cooling, wifi, parking.</li>
+</ul>
+<h2>Compare the true nightly cost</h2>
+<table>
+<tr><th>Cost line</th><th>Stay A</th><th>Stay B</th></tr>
+<tr><td>Nightly rate × nights</td><td></td><td></td></tr>
+<tr><td>Cleaning / service fees</td><td></td><td></td></tr>
+<tr><td>City or tourist taxes</td><td></td><td></td></tr>
+<tr><td>Breakfast, if not included</td><td></td><td></td></tr>
+<tr><td>Daily transport to your anchors</td><td></td><td></td></tr>
+<tr><td><strong>True total</strong></td><td></td><td></td></tr>
+</table>
+<h2>Questions to confirm</h2>
+<ul class="check"><li>Check-in and check-out times fit your transport</li><li>Luggage storage available if you arrive early or leave late</li><li>Cancellation terms and deadline noted in your planner</li><li>Exact address and nearest transit stop saved</li><li>Payment timing clear: now, on arrival, deposit required</li></ul>
+<div class="foot"><span>How to Find Affordable Accommodation</span><span>13</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">04 · Booking smart</div><h1>Book the stay, keep options open</h1><div class="rule"></div>
+<h2>Use cancellation terms well</h2>
+<p>Where prices are similar, prefer free cancellation until close to arrival. It lets you lock a good base early and still move if flights change or a better option appears. Record the cancellation deadline in your planner and set a reminder before it passes.</p>
+<h2>Ways to lower the bill</h2>
+<ul>
+<li><strong>Stay longer in fewer places.</strong> Moving costs transport, time and often higher nightly rates for short stays.</li>
+<li><strong>Shift by a day.</strong> Weekend and event nights often price higher. Compare your exact dates against shifted ones.</li>
+<li><strong>Book direct where it helps.</strong> Properties sometimes match prices or add breakfast, parking or flexible terms. Compare final totals.</li>
+<li><strong>Ask politely.</strong> For longer stays, a short message asking about a better rate or included extras costs nothing.</li>
+<li><strong>Share fairly.</strong> Split apartment costs by room where rooms differ, and agree the split before booking.</li>
+</ul>
+<div class="grid">
+<div class="card"><h3>Red flags</h3><ul><li>Price far below similar stays</li><li>Pressure to pay outside the platform</li><li>No exact location, vague photos</li><li>Reviews that read copied or generic</li></ul></div>
+<div class="card"><h3>Good signs</h3><ul><li>Recent, specific reviews</li><li>Clear fees and house rules</li><li>Responsive host or property</li><li>Exact address and transit details</li></ul></div>
+</div>
+<div class="callout"><strong>Safety first:</strong> never wire money to an unknown “owner” outside a trusted booking route to secure a too-good deal.</div>
+<div class="foot"><span>How to Find Affordable Accommodation</span><span>14</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">05 · Realistic travel budget</div><h1>Build a budget you can trust</h1><div class="rule"></div>
+<p class="lead">A realistic budget has three parts: fixed costs you book, daily costs you control, and a contingency for the rest. Miss any one part and the total will surprise you.</p>
+<h2>The six categories</h2>
+<table>
+<tr><th>Category</th><th>Includes</th></tr>
+<tr><td><strong>Transport to destination</strong></td><td>Flights, trains, baggage, airport transfers</td></tr>
+<tr><td><strong>Accommodation</strong></td><td>Nightly rate, fees, taxes, deposits</td></tr>
+<tr><td><strong>Food and drink</strong></td><td>Meals, snacks, water, coffee, groceries</td></tr>
+<tr><td><strong>Activities</strong></td><td>Tickets, tours, rentals, tips where customary</td></tr>
+<tr><td><strong>Local transport</strong></td><td>Transit passes, taxis, fuel, parking</td></tr>
+<tr><td><strong>Contingency + extras</strong></td><td>Insurance, visas, SIM/data, souvenirs, surprises</td></tr>
+</table>
+<h2>Start from the total, work backwards</h2>
+<ol class="num">
+<li>Write the total you can spend without stress after the trip.</li>
+<li>Subtract fixed costs you have priced: transport and stay.</li>
+<li>Subtract contingency. Keep it untouched until needed.</li>
+<li>Divide what remains by trip days. That is your daily spending limit.</li>
+<li>If the daily limit feels impossible, change dates, destination or stay — before booking, while change is free.</li>
+</ol>
+<div class="foot"><span>How to Create a Realistic Travel Budget</span><span>15</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">05 · Budget worksheet method</div><h1>Do the maths once, properly</h1><div class="rule"></div>
+<div class="navybox"><h3>The formula</h3><p><strong>Daily limit = (Total budget − transport − accommodation − contingency) ÷ trip days</strong></p><p>Use your own figures in the budget planner. This guide deliberately gives no sample prices: costs vary too much by place and date to copy safely.</p></div>
+<h2>Price your daily costs from evidence</h2>
+<ul>
+<li><strong>Food:</strong> look at menus near where you will stay, not only famous restaurants. Price one simple day and one treat day.</li>
+<li><strong>Activities:</strong> check official ticket pages for your must-dos. Note free-entry days or booking requirements where offered.</li>
+<li><strong>Local transport:</strong> check transit pass options for your exact number of days and zones.</li>
+<li><strong>Small costs:</strong> water, toilets where paid, luggage storage, laundry, tips. Small lines, repeated daily, become real money.</li>
+</ul>
+<h2>Set three daily numbers</h2>
+<div class="grid">
+<div class="card"><h3>Simple day</h3><p>Groceries, walking, free sights. Your reset day after a big spend.</p></div>
+<div class="card"><h3>Normal day</h3><p>One paid activity, one meal out, transit as needed. Most days should fit here.</p></div>
+</div>
+<p style="margin-top:4mm"><strong>Treat day:</strong> your must-do, the special meal, the tour worth paying for. Plan treat days on purpose and balance them with simple days.</p>
+<div class="callout"><strong>Check:</strong> simple days + normal days + treat days must average out at or under your daily limit.</div>
+<div class="foot"><span>How to Create a Realistic Travel Budget</span><span>16</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">05 · Staying on budget</div><h1>Track lightly, adjust early</h1><div class="rule"></div>
+<h2>The two-minute daily check</h2>
+<p>Each evening, note what you spent in the expense tracker. One line per purchase is enough. Compare the running total with your daily limit multiplied by days passed. Adjust tomorrow, not at the end of the trip.</p>
+<div class="grid">
+<div class="card"><h3>Over today?</h3><p>Make tomorrow a simple day: free anchor, grocery meals, walking. No guilt, just balance.</p></div>
+<div class="card"><h3>Under today?</h3><p>Move the spare amount to a treat, or keep it as extra contingency. Decide, do not drift.</p></div>
+</div>
+<h2>Cut costs without cutting the trip</h2>
+<ul>
+<li>Eat your main meal at lunch where menus are often better value, and keep dinner simple.</li>
+<li>Carry water and a snack. Hunger plus tiredness is an expensive combination.</li>
+<li>Buy transit passes only if your planned journeys beat single tickets. Count first.</li>
+<li>Book paid activities for must-dos; walk the rest with a good map and a plan.</li>
+<li>Set a souvenir limit before you travel, and buy late in the trip when you know what matters.</li>
+<li>Check card fees and exchange rates before you go. Use ATMs and payment methods you have verified.</li>
+</ul>
+<div class="callout"><strong>Protect the must-dos.</strong> Cut small leaks first. Cancelling the experience you travelled for, to fund daily convenience spending, is the budget working backwards.</div>
+<div class="foot"><span>How to Create a Realistic Travel Budget</span><span>17</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">06 · Research destinations</div><h1>Research that saves money</h1><div class="rule"></div>
+<p class="lead">Good research is not collecting lists. It is answering the questions that change what you book, where you stay and what you spend.</p>
+<h2>Research in this order</h2>
+<ol class="num">
+<li><strong>Season and events.</strong> Weather, peak periods, festivals, school holidays. These drive prices and crowds.</li>
+<li><strong>Neighbourhoods.</strong> Where visitors stay, where locals eat, what is walkable, what to avoid at night.</li>
+<li><strong>Getting around.</strong> Airport transfer, transit system, passes, walking distances between your anchors.</li>
+<li><strong>Must-dos.</strong> Opening days, booking windows, ticket rules, how long each visit really takes.</li>
+<li><strong>Daily costs.</strong> Menus, market prices, transit fares, typical activity prices from official sources.</li>
+<li><strong>Rules and customs.</strong> Dress codes, tipping, photography rules, entry requirements.</li>
+</ol>
+<h2>Use sources well</h2>
+<ul>
+<li>Official tourism and venue sites for opening times and ticket rules.</li>
+<li>Recent traveller reviews for condition and crowds, read as patterns.</li>
+<li>Maps for distance and grouping. “Near” in a listing means little until you measure it.</li>
+<li>Local transport authority sites for passes and airport routes.</li>
+</ul>
+<div class="callout"><strong>Stop researching when decisions stop changing.</strong> If new tabs are not changing where you stay, what you book or what you budget, close them and plan.</div>
+<div class="foot"><span>Research Destinations and Affordable Activities</span><span>18</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">06 · Affordable activities</div><h1>Fill days without emptying the budget</h1><div class="rule"></div>
+<h2>Build a free and low-cost list for every day</h2>
+<ul>
+<li>Viewpoints, parks, beaches, markets, neighbourhood walks</li>
+<li>Free museums, galleries and places of worship open to visitors</li>
+<li>Self-guided walks: historic centre, street art, waterfront, food streets</li>
+<li>Sunrise and sunset spots, which cost nothing and anchor a day beautifully</li>
+<li>Local events, performances and community activities listed by the city</li>
+</ul>
+<h2>Pay where paying adds something</h2>
+<p>Pay for expertise, access or safety you cannot get alone: a guide who brings a complex site to life, skip-the-line entry on a short trip, equipment, transport to a remote place, or an activity where instruction matters. Skip paid versions of things you can happily do yourself.</p>
+<div class="grid">
+<div class="card"><h3>Before booking a tour</h3><ul><li>Group size and duration</li><li>What is included and excluded</li><li>Meeting point and transport</li><li>Cancellation terms</li><li>Recent reviews mentioning value</li></ul></div>
+<div class="card"><h3>City passes: count first</h3><p>List the included sights you will genuinely visit, add their ticket prices, and compare with the pass price and validity window. Buy only if your real list wins.</p></div>
+</div>
+<h2>Pace the itinerary</h2>
+<p>One paid anchor, one free extra, open time between. Record opening days in your itinerary template so a closed museum does not waste a journey across town.</p>
+<div class="foot"><span>Research Destinations and Affordable Activities</span><span>19</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">07 · Common mistakes</div><h1>Mistakes that cost travellers</h1><div class="rule"></div>
+<ol class="num">
+<li><strong>Booking the flight before checking the stay.</strong> Cheap dates can mean expensive rooms. Compare both together.</li>
+<li><strong>Counting only the headline price.</strong> Baggage, fees, taxes and transfers are part of the price.</li>
+<li><strong>Staying far out to save a little.</strong> Daily transport and lost time quietly repay the saving.</li>
+<li><strong>No contingency.</strong> One delay, one pharmacy visit, one broken shoe. Plan for ordinary surprises.</li>
+<li><strong>Overpacking the itinerary.</strong> Prepaid tickets for days you are too tired to enjoy are money spent twice.</li>
+<li><strong>Ignoring opening days.</strong> Many venues close one day a week. Check before building a day around them.</li>
+</ol>
+<div class="callout"><strong>The pattern:</strong> most mistakes are not bad luck. They are decisions made before the full cost was visible. Slow down at booking moments.</div>
+<div class="foot"><span>How to Avoid Common Travel Planning Mistakes</span><span>20</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">07 · Common mistakes, continued</div><h1>More traps, and the fixes</h1><div class="rule"></div>
+<ol class="num" style="counter-reset:n 6">
+<li><strong>Passport and visa checks left late.</strong> Fix: check validity and entry rules at step 3, before booking.</li>
+<li><strong>Insurance bought after problems appear.</strong> Fix: arrange cover when you book, and read what it includes.</li>
+<li><strong>Names and dates typed in a hurry.</strong> Fix: check every booking against passports and calendars before paying.</li>
+<li><strong>Every meal out, every day.</strong> Fix: plan simple days, groceries and one special meal on purpose.</li>
+<li><strong>Researching forever, booking nothing.</strong> Fix: set a decision deadline. Good and booked beats perfect and gone.</li>
+<li><strong>Copying someone else’s itinerary.</strong> Fix: borrow ideas, then rebuild around your purpose, pace and budget.</li>
+</ol>
+<h2>The pre-booking pause</h2>
+<ul class="check">
+<li>Full cost visible, including fees and transfers</li>
+<li>Dates, times, names and locations double-checked</li>
+<li>Cancellation terms understood and deadline noted</li>
+<li>Budget planner updated with the real figure</li>
+<li>Confirmation will be saved where you can find it offline</li>
+</ul>
+<div class="navybox"><h3>One habit fixes most mistakes</h3><p>Write it in the planner before you pay. If a cost, time or term cannot be written down clearly, it is not understood yet.</p></div>
+<div class="foot"><span>How to Avoid Common Travel Planning Mistakes</span><span>21</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">08 · Safety and preparation</div><h1>Prepare well, travel calmly</h1><div class="rule"></div>
+<p class="lead">Preparation is not fear. It is a short list of things done early, so the trip itself can be relaxed.</p>
+<h2>Documents</h2>
+<ul class="check">
+<li>Passport valid for the period your destination requires</li>
+<li>Visa or entry authorisation approved and saved</li>
+<li>Bookings, insurance and emergency contacts saved offline</li>
+<li>Digital copies shared with a trusted person at home</li>
+<li>Driving licence and permits if you plan to drive</li>
+</ul>
+<h2>Money</h2>
+<ul>
+<li>Carry two ways to pay, kept in different places.</li>
+<li>Check foreign transaction fees and ATM charges before you go.</li>
+<li>Keep a small amount of local cash for transit, tips and small vendors.</li>
+<li>Know how to freeze or replace a lost card from abroad.</li>
+</ul>
+<h2>Health</h2>
+<ul>
+<li>Check vaccination and health entry requirements for your destination in good time.</li>
+<li>Carry regular medication in hand luggage, with prescriptions where needed.</li>
+<li>Pack basics: pain relief, plasters, any personal essentials.</li>
+<li>Confirm travel insurance covers your activities, including adventure sports if planned.</li>
+</ul>
+<div class="callout"><strong>Insurance:</strong> read the cover, excess and exclusions before you buy. The cheapest policy that excludes your actual trip is not cover.</div>
+<div class="foot"><span>Travel Safety and Preparation Guide</span><span>22</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">08 · Safety on the trip</div><h1>Stay aware, stay in control</h1><div class="rule"></div>
+<h2>Everyday habits</h2>
+<ul>
+<li>Share your itinerary and stay details with someone at home. Check in as agreed.</li>
+<li>Save your accommodation address in the local language, offline.</li>
+<li>Keep valuables split: phone, card and cash not all in one pocket or bag.</li>
+<li>Use hotel safes or secure storage where provided, and lock luggage in transit.</li>
+<li>Agree taxi fares or use official meters and apps where available.</li>
+<li>Trust discomfort. Leave a situation that feels wrong, politely and early.</li>
+</ul>
+<h2>Common scams to recognise</h2>
+<ul>
+<li>“Free” gifts, bracelets or tours that turn into payment demands</li>
+<li>Helpers at ticket machines or ATMs who offer to assist with your card</li>
+<li>Fake officials asking for documents or fines on the street</li>
+<li>Too-good accommodation or ticket deals outside trusted booking routes</li>
+<li>Distraction pairs: one person engages you while another takes your bag</li>
+</ul>
+<h2>If something goes wrong</h2>
+<ol>
+<li>Get safe first. Property can be replaced.</li>
+<li>Contact local emergency services where needed; save the number before arrival.</li>
+<li>Freeze lost cards, then contact your insurer and follow their process.</li>
+<li>Keep receipts and reports for any claim.</li>
+<li>Contact your embassy or consulate for serious problems abroad.</li>
+</ol>
+<div class="foot"><span>Travel Safety and Preparation Guide</span><span>23</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">08 · Preparation timeline</div><h1>When to do what</h1><div class="rule"></div>
+<table>
+<tr><th>When</th><th>Do this</th></tr>
+<tr><td><strong>At booking</strong></td><td>Insurance arranged; documents checked; confirmations saved; cancellation deadlines noted.</td></tr>
+<tr><td><strong>A few weeks out</strong></td><td>Visas and health requirements confirmed; cards and cash planned; must-do tickets booked where required; bank notified if needed.</td></tr>
+<tr><td><strong>One week out</strong></td><td>Weather checked; packing list started; offline maps and documents downloaded; home arrangements made.</td></tr>
+<tr><td><strong>Two days out</strong></td><td>Check-in completed where open; baggage rules rechecked; transfers reconfirmed; devices charged.</td></tr>
+<tr><td><strong>Travel day</strong></td><td>Documents, medication, charger, change of clothes and essentials in hand luggage. Arrive with buffer time.</td></tr>
+</table>
+<h2>Packing for a budget trip</h2>
+<ul>
+<li>Pack for the activities in your itinerary, not for imagined evenings.</li>
+<li>Choose layers that mix and match; plan one laundry stop on longer trips.</li>
+<li>Wear your heaviest shoes and layer in transit to save baggage weight.</li>
+<li>Leave space, or a foldable bag, for what you bring home.</li>
+<li>Weigh your bag at home. Airport excess fees are a budget leak.</li>
+</ul>
+<div class="callout"><strong>Hand-luggage essentials:</strong> documents, money, medication, phone charger, basic toiletries within limits, and one change of clothes.</div>
+<div class="foot"><span>Travel Safety and Preparation Guide</span><span>24</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">09 · Video tutorial script</div><h1>How to use the planner</h1><div class="rule"></div>
+<p class="lead">A shot-by-shot script for the bundle video tutorial. Record screen and voice together, or film each shot and add voiceover. Keep the cursor slow. Show one action at a time.</p>
+<table class="script">
+<tr><th>Shot</th><th>On screen</th><th>Say</th></tr>
+<tr><td>1 · Open</td><td>Bundle cover, then planner pages flipping slowly.</td><td>“This is your Complete Budget Travel Planner. In the next few minutes, I will show you how to plan a trip you will enjoy, on a budget you control. Plan smarter. Spend wisely. Travel more.”</td></tr>
+<tr><td>2 · Overview</td><td>Trip overview page. Highlight each field.</td><td>“Start here. Write your destination, dates, travellers, and the purpose of the trip in one sentence. Then list three must-dos. Everything else serves these.”</td></tr>
+<tr><td>3 · Budget</td><td>Budget planner. Enter total, then categories.</td><td>“Next, your total budget. Split it into transport, stay, food, activities, local transport and contingency. The planner shows what is left for each day.”</td></tr>
+<tr><td>4 · Daily limit</td><td>Zoom on daily limit result.</td><td>“This daily number is your guide. Simple days and treat days balance around it.”</td></tr>
+</table>
+<p class="small"><strong>Recording notes:</strong> use a sample trip with invented details clearly shown as an example. Do not show real booking references, card details or personal documents.</p>
+<div class="foot"><span>Video Tutorial Script</span><span>25</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">09 · Video script, continued</div><h1>Compare, book, build</h1><div class="rule"></div>
+<table class="script">
+<tr><th>Shot</th><th>On screen</th><th>Say</th></tr>
+<tr><td>5 · Flights</td><td>Flight tracker. Fill three options.</td><td>“Compare flights by true total: fare, baggage and airport transfers. The cheapest ticket is not always the cheapest journey.”</td></tr>
+<tr><td>6 · Stay</td><td>Accommodation tracker and map pins.</td><td>“Do the same for accommodation. Add fees, taxes and daily transport. Choose location first, then comfort.”</td></tr>
+<tr><td>7 · Book</td><td>Tick booking checklist fields.</td><td>“Before you pay, pause. Check names, dates, airports and cancellation terms. Write the deadline in your planner.”</td></tr>
+<tr><td>8 · Itinerary</td><td>Itinerary template. Add one anchor per day.</td><td>“Now build your days. One anchor a day, grouped by area. Add a free option and leave open time. Arrival day stays light.”</td></tr>
+<tr><td>9 · Activities</td><td>Activities list with opening days.</td><td>“Note opening days and anything that needs advance booking, so no day is wasted on a closed door.”</td></tr>
+</table>
+<div class="callout"><strong>Pacing:</strong> pause half a second between sections. Let each completed page stay on screen long enough to read.</div>
+<div class="foot"><span>Video Tutorial Script</span><span>26</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">09 · Video script, closing</div><h1>Prepare, track, travel</h1><div class="rule"></div>
+<table class="script">
+<tr><th>Shot</th><th>On screen</th><th>Say</th></tr>
+<tr><td>10 · Prepare</td><td>Pre-trip and packing checklists.</td><td>“Work through documents, insurance, money and packing. Tick items only when they are truly done.”</td></tr>
+<tr><td>11 · Edit</td><td>Change a colour and a title in Canva; edit a figure in Sheets.</td><td>“Every template is editable. Change colours, titles and figures to fit your trip. Instructions are in this guide.”</td></tr>
+<tr><td>12 · On trip</td><td>Expense tracker. Add one day of spending.</td><td>“On the trip, spend two minutes each evening noting what you spent. Adjust tomorrow early, and protect your must-dos.”</td></tr>
+<tr><td>13 · Close</td><td>Completed itinerary page, then bundle cover.</td><td>“That is the system: decide first, compare true totals, plan one anchor a day, and track lightly. Plan smarter. Spend wisely. Travel more. Happy travels.”</td></tr>
+</table>
+<h2>Production checklist</h2>
+<ul class="check">
+<li>Sample data only; no personal details on screen</li>
+<li>Captions added for silent viewing</li>
+<li>Each template named as it appears</li>
+<li>Final frame shows where to find editing instructions</li>
+</ul>
+<div class="foot"><span>Video Tutorial Script</span><span>27</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">10 · Editing templates</div><h1>Customise in Canva</h1><div class="rule"></div>
+<p class="lead">Use Canva for the printable planner pages: colours, titles, photos and layout. Work on a copy, so the original stays clean for your next trip.</p>
+<h2>Step by step</h2>
+<ol class="num">
+<li><strong>Open the template link</strong> and choose “Use template” or make a copy in your own account.</li>
+<li><strong>Rename the file</strong> with your destination and dates, for example “Lisbon — May Trip Planner”.</li>
+<li><strong>Edit text:</strong> double-click any text box, type your details, keep titles large and readable.</li>
+<li><strong>Change colours:</strong> select an element, open the colour picker, and apply your palette. Keep strong contrast between text and background.</li>
+<li><strong>Add photos:</strong> upload your own images or use Canva elements you have rights to use. Drag into frames to crop neatly.</li>
+<li><strong>Duplicate pages</strong> for extra days. Delete pages you do not need.</li>
+<li><strong>Download:</strong> choose PDF Print for printing, or PNG/JPG for single pages on your phone.</li>
+</ol>
+<h2>Good practice</h2>
+<ul>
+<li>Keep one font for titles and one for body text.</li>
+<li>Do not shrink text to fit more in. Add a page instead.</li>
+<li>Check the downloaded PDF page by page before printing.</li>
+<li>Save a blank master copy. Duplicate it for every new trip.</li>
+</ul>
+<div class="callout"><strong>Printing:</strong> choose “actual size” or 100% scale, and test one page first to check margins and colour.</div>
+<div class="foot"><span>Instructions for Editing and Customising Templates</span><span>28</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">10 · Editing templates</div><h1>Customise in Google Sheets</h1><div class="rule"></div>
+<p class="lead">Use Google Sheets for budgets and trackers, where totals must calculate for you. Again, work on your own copy.</p>
+<h2>Step by step</h2>
+<ol class="num">
+<li><strong>Open the sheet</strong> and choose File → Make a copy. Save it in your Drive with your trip name.</li>
+<li><strong>Enter figures only in input cells.</strong> Leave formula cells untouched; they total and divide for you.</li>
+<li><strong>Change currency:</strong> select the money cells, then Format → Number → Currency, and choose yours.</li>
+<li><strong>Add rows</strong> inside a section, not below the total, so formulas include them. Check the total after adding.</li>
+<li><strong>Rename tabs</strong> for each trip or category. Duplicate a tab to reuse it next time.</li>
+<li><strong>Share carefully:</strong> use Share to give travel companions view or edit access, as you prefer.</li>
+<li><strong>Print or save offline:</strong> File → Download → PDF, or make the file available offline in the Drive app before travel.</li>
+</ol>
+<h2>If a total looks wrong</h2>
+<ul>
+<li>Check for numbers typed as text, and stray spaces.</li>
+<li>Check new rows sit inside the formula range.</li>
+<li>Use Edit → Undo to step back, rather than retyping formulas.</li>
+<li>Compare with your untouched master copy to see what changed.</li>
+</ul>
+<div class="callout"><strong>Golden rule:</strong> one master copy you never edit, one working copy per trip.</div>
+<div class="foot"><span>Instructions for Editing and Customising Templates</span><span>29</span></div>
+</section>
+
+<section class="page">
+<div class="kicker">Finish</div><h1>Your trip, planned</h1><div class="rule"></div>
+<p class="lead">You now have the method and the templates. The rest is one decision at a time, written down.</p>
+<h2>Final readiness checklist</h2>
+<ul class="check">
+<li>Purpose and three must-dos written</li>
+<li>Total budget set, daily limit known</li>
+<li>Transport and stay compared by true total and booked</li>
+<li>Itinerary built: one anchor a day, grouped by area</li>
+<li>Documents, insurance and money prepared</li>
+<li>Packing list ready, baggage rules checked</li>
+<li>Confirmations saved offline and shared with someone at home</li>
+<li>Expense tracker ready for two minutes each evening</li>
+</ul>
+<div class="navybox"><h3>Plan smarter. Spend wisely. Travel more.</h3><p>Protect the must-dos. Simplify the rest on purpose. Leave room for the unplanned moments — they are often the ones you bring home.</p></div>
+<p class="small">This guide gives general planning information. Always confirm entry requirements, opening times, prices and terms with official sources for your destination and dates before booking.</p>
+<div class="foot"><span>The Complete Budget Travel Planner Bundle · LEARN</span><span>30</span></div>
+</section>
+
+</section>
+<section id="part3">
+
+<h1>Budget Travel Planner Bundle</h1><p class="sub">PRODUCT 3 — KEEP GOING (EDITABLE) · Plan smarter. Spend wisely. Travel more.</p>
+<p>14 reusable resources with fill-in tables and checklists. Click any text or blank cell to type. Print the pages you need (Ctrl+P / Cmd+P, A4), or save as PDF. Templates marked REUSE are masters: copy the file, rename after the trip, fill the copy.</p>
+<section><h2>1. Reusable Travel Itinerary Templates</h2><p class="tag">REUSE MASTER — copy for every trip, rename after the trip, never write on the master.</p>
+<h3>Master day page (copy per day)</h3><table><tr><th>Time</th><th>Plan</th><th>Where / address</th><th>Cost</th><th>Booked? ✓</th></tr><tr><td><b>Morning</b></td><td></td><td></td><td></td><td></td></tr><tr><td><b>Late morning</b></td><td></td><td></td><td></td><td></td></tr><tr><td><b>Lunch</b></td><td></td><td></td><td></td><td></td></tr><tr><td><b>Afternoon</b></td><td></td><td></td><td></td><td></td></tr><tr><td><b>Late afternoon</b></td><td></td><td></td><td></td><td></td></tr><tr><td><b>Evening</b></td><td></td><td></td><td></td><td></td></tr><tr><td><b>Night</b></td><td></td><td></td><td></td><td></td></tr><tr><td><b>Backup plan</b></td><td></td><td></td><td></td><td></td></tr></table>
+<h3>Trip-at-a-glance</h3><table><tr><th></th><th>Detail</th></tr><tr><td><b>Destination(s)</b></td><td></td></tr><tr><td><b>Dates</b></td><td></td></tr><tr><td><b>Travellers</b></td><td></td></tr><tr><td><b>Staying at</b></td><td></td></tr><tr><td><b>Getting there</b></td><td></td></tr><tr><td><b>Getting around</b></td><td></td></tr><tr><td><b>Total budget</b></td><td></td></tr></table>
+<h3>The 30-minute itinerary method</h3><ul><li><b>Anchor first:</b> flights, check-in and anything pre-booked go on the day pages before anything else.</li><li><b>One big thing per half-day.</b> Two anchors a day is a full day.</li><li><b>Cluster by area</b> to save transport money and hours.</li><li><b>Leave white space:</b> one empty block a day.</li><li><b>Write the cost next to every plan.</b></li><li><b>One indoor backup per day</b> for weather.</li></ul>
+<p class="tip"><b>Reuse rule:</b> save a blank copy named MASTER — Itinerary. Duplicate as City — Month Year. After the trip add one line: what you would repeat and what you would skip.</p></section><section><h2>2. Multiple Destination Planning Templates</h2>
+<table><tr><th>Stop</th><th>Dates / nights</th><th>Why this stop</th><th>Stay (area)</th><th>Budget</th></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></table>
+<h3>Route order worksheet — score, visit in score order, cut the lowest if budget is tight</h3><table><tr><th>Stop</th><th>Must-see? (1–5)</th><th>Cost to reach (1–5, cheap = 5)</th><th>Nights needed</th><th>Keep / cut</th></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></table>
+<h3>Between-stops transport planner</h3><table><tr><th>From → To</th><th>Option (train / bus / flight / car)</th><th>Time</th><th>Cost</th><th>Booked? ✓</th></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></table>
+<ul><li><b>Travel in one direction.</b> Price open-jaw flights (into city A, out of city B).</li><li><b>Two nights minimum</b> in any stop you paid to reach.</li><li><b>Longest journey first</b> while energy is highest.</li><li><b>Budget per stop, not per trip.</b></li></ul></section><section><h2>3. Weekend Getaway Planner</h2><p class="tag">REUSE MASTER — Friday to Sunday, planned in one sitting.</p>
+<table><tr><th></th><th>Plan</th><th>Cost</th></tr><tr><td><b>Destination</b></td><td></td><td></td></tr><tr><td><b>Getting there / back</b></td><td></td><td></td></tr><tr><td><b>Staying at</b></td><td></td><td></td></tr><tr><td><b>Friday evening</b></td><td></td><td></td></tr><tr><td><b>Saturday</b></td><td></td><td></td></tr><tr><td><b>Sunday</b></td><td></td><td></td></tr></table>
+<h3>The weekend formula</h3><ul><li><b>One anchor activity</b> booked in advance.</li><li><b>Stay central, not cheap-and-far.</b></li><li><b>One great meal, not three average ones.</b></li><li><b>One bag you can carry.</b> No checked luggage.</li><li><b>Plan the return before you leave.</b></li></ul>
+<h3>Weekend budget snapshot</h3><table><tr><th>Category</th><th>Planned</th><th>Actual</th></tr><tr><td><b>Transport</b></td><td></td><td></td></tr><tr><td><b>Stay</b></td><td></td><td></td></tr><tr><td><b>Food</b></td><td></td><td></td></tr><tr><td><b>Activities</b></td><td></td><td></td></tr><tr><td><b>Local transport</b></td><td></td><td></td></tr><tr><td><b>Total</b></td><td></td><td></td></tr></table>
+<h3>Packing mini-check</h3><ul class='check'><li>Charger + power bank</li><li>Weather layer</li><li>Comfortable shoes (worn, not packed)</li><li>Toiletries in cabin-size bottles</li><li>ID / documents</li><li>One outfit that works dressed up or down</li></ul></section><section><h2>4. Road Trip Planner</h2>
+<table><tr><th>Day</th><th>From → To</th><th>Distance / drive time</th><th>Fuel / tolls</th><th>Sleep at</th></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></table>
+<h3>Fuel and cost estimator</h3><p>Total distance ÷ consumption × fuel price = fuel budget. Add 15% for detours. (The Excel workbook does this maths for your budget; write your road numbers here.)</p>
+<table><tr><th></th><th>Your numbers</th></tr><tr><td><b>Total distance</b></td><td></td></tr><tr><td><b>Consumption (per litre / gallon)</b></td><td></td></tr><tr><td><b>Fuel price</b></td><td></td></tr><tr><td><b>Fuel budget (+15%)</b></td><td></td></tr><tr><td><b>Tolls &amp; parking</b></td><td></td></tr><tr><td><b>Total driving cost</b></td><td></td></tr></table>
+<h3>Road rules</h3><ul><li><b>Cap driving at 4–5 hours a day.</b></li><li><b>Stop every 2 hours</b> at towns, not only motorway services.</li><li><b>Book the first and last night</b> before you leave.</li><li><b>Download offline maps</b> for the whole route.</li><li><b>Car check one week out:</b> tyres, oil, coolant, spare, documents, insurance.</li></ul>
+<h3>Car kit checklist</h3><ul class='check'><li>Phone mount + charging cable</li><li>Water + snacks</li><li>Torch</li><li>Basic first aid</li><li>Paper map or offline maps</li><li>Sunglasses</li><li>Small cash for tolls and parking</li><li>Bin bag</li></ul></section><section><h2>5. International Travel Planner</h2>
+<h3>Entry and documents check (8+ weeks out)</h3><ul class='check'><li>Passport valid 6+ months beyond return date</li><li>Visa or e-visa needed? Official government site only</li><li>Entry forms / health declarations checked, including transit stops</li><li>Travel insurance covers medical, cancellation and activities; policy number saved offline</li><li>Copies of passport, visa, insurance: phone, email, paper copy in a different bag</li><li>Driving licence + International Driving Permit if driving abroad</li></ul>
+<h3>Money plan</h3><table><tr><th></th><th>Detail</th></tr><tr><td><b>Currency &amp; rough rate</b></td><td></td></tr><tr><td><b>Card with low/no foreign fees</b></td><td></td></tr><tr><td><b>Cash to carry on arrival</b></td><td></td></tr><tr><td><b>ATMs to use / avoid</b></td><td></td></tr><tr><td><b>Daily budget in local currency</b></td><td></td></tr><tr><td><b>Emergency money access</b></td><td></td></tr></table>
+<h3>Time, language, staying connected</h3><ul><li><b>Jet lag:</b> shift sleep 30–60 minutes a day for 3 days before; daylight and a walk on arrival.</li><li><b>SIM / eSIM:</b> compare before departure vs local on arrival; download offline maps and translation packs.</li><li><b>Ten phrases:</b> hello, please, thank you, excuse me, how much, the bill, help, yes, no, goodbye.</li><li><b>Plug type and voltage</b> checked.</li><li><b>Emergency numbers</b> and embassy address saved before you land.</li></ul>
+<h3>Trip facts card (screenshot when filled)</h3><table><tr><th></th><th>Detail</th></tr><tr><td><b>Destination &amp; dates</b></td><td></td></tr><tr><td><b>Stay address (local language)</b></td><td></td></tr><tr><td><b>Emergency number</b></td><td></td></tr><tr><td><b>Embassy / consulate</b></td><td></td></tr><tr><td><b>Insurance policy no.</b></td><td></td></tr><tr><td><b>Home contact</b></td><td></td></tr></table></section><section><h2>6. Travel Savings Challenge</h2><p class="tag">Also in the Excel workbook (Savings Challenge sheet) with automatic totals.</p>
+<h3>Challenge A — 52-week escalator (total 1,378)</h3><p>Save the week number in your currency: week 1 = 1 … week 52 = 52. Reverse it, or halve every amount for 689. Tick each week:</p><p class="weeks">☐1 ☐2 ☐3 ☐4 ☐5 ☐6 ☐7 ☐8 ☐9 ☐10 ☐11 ☐12 ☐13 ☐14 ☐15 ☐16 ☐17 ☐18 ☐19 ☐20 ☐21 ☐22 ☐23 ☐24 ☐25 ☐26 ☐27 ☐28 ☐29 ☐30 ☐31 ☐32 ☐33 ☐34 ☐35 ☐36 ☐37 ☐38 ☐39 ☐40 ☐41 ☐42 ☐43 ☐44 ☐45 ☐46 ☐47 ☐48 ☐49 ☐50 ☐51 ☐52</p>
+<h3>Challenge B — 100 envelopes (total 5,050)</h3><p>Number 100 envelopes 1–100. Twice a week pick one at random and save that amount. Scale: ÷10 = 505 total, ÷5 = 1,010.</p><table><tr><th>Tick each envelope as you save it</th></tr><tr><td>☐1 ☐2 ☐3 ☐4 ☐5 ☐6 ☐7 ☐8 ☐9 ☐10</td></tr><tr><td>☐11 ☐12 ☐13 ☐14 ☐15 ☐16 ☐17 ☐18 ☐19 ☐20</td></tr><tr><td>☐21 ☐22 ☐23 ☐24 ☐25 ☐26 ☐27 ☐28 ☐29 ☐30</td></tr><tr><td>☐31 ☐32 ☐33 ☐34 ☐35 ☐36 ☐37 ☐38 ☐39 ☐40</td></tr><tr><td>☐41 ☐42 ☐43 ☐44 ☐45 ☐46 ☐47 ☐48 ☐49 ☐50</td></tr><tr><td>☐51 ☐52 ☐53 ☐54 ☐55 ☐56 ☐57 ☐58 ☐59 ☐60</td></tr><tr><td>☐61 ☐62 ☐63 ☐64 ☐65 ☐66 ☐67 ☐68 ☐69 ☐70</td></tr><tr><td>☐71 ☐72 ☐73 ☐74 ☐75 ☐76 ☐77 ☐78 ☐79 ☐80</td></tr><tr><td>☐81 ☐82 ☐83 ☐84 ☐85 ☐86 ☐87 ☐88 ☐89 ☐90</td></tr><tr><td>☐91 ☐92 ☐93 ☐94 ☐95 ☐96 ☐97 ☐98 ☐99 ☐100</td></tr></table>
+<h3>Make it stick</h3><ul><li><b>Separate account, named after the trip.</b></li><li><b>Automate the transfer</b> for the day after payday.</li><li><b>Round-up rule:</b> round purchases up to the nearest 5.</li><li><b>Sell one thing a month</b> you no longer use.</li><li><b>Missed a week? Double next week or extend.</b> Never abandon over one miss.</li></ul></section><section><h2>7. Monthly Travel Savings Tracker</h2><p class="tag">REUSE MASTER, one per year. Also in the Excel workbook with running-total formulas.</p>
+<table><tr><th>Month</th><th>Goal</th><th>Saved</th><th>Running total</th><th>Notes / what helped</th></tr><tr><td><b>January</b></td><td></td><td></td><td></td><td></td></tr><tr><td><b>February</b></td><td></td><td></td><td></td><td></td></tr><tr><td><b>March</b></td><td></td><td></td><td></td><td></td></tr><tr><td><b>April</b></td><td></td><td></td><td></td><td></td></tr><tr><td><b>May</b></td><td></td><td></td><td></td><td></td></tr><tr><td><b>June</b></td><td></td><td></td><td></td><td></td></tr><tr><td><b>July</b></td><td></td><td></td><td></td><td></td></tr><tr><td><b>August</b></td><td></td><td></td><td></td><td></td></tr><tr><td><b>September</b></td><td></td><td></td><td></td><td></td></tr><tr><td><b>October</b></td><td></td><td></td><td></td><td></td></tr><tr><td><b>November</b></td><td></td><td></td><td></td><td></td></tr><tr><td><b>December</b></td><td></td><td></td><td></td><td></td></tr></table>
+<h3>Set the target backwards</h3><p>Trip cost ÷ months until departure = monthly goal. Example: 1,800 in 9 months = 200 a month, about 46 a week or 6.60 a day.</p>
+<table><tr><th></th><th>Your numbers</th></tr><tr><td><b>Trip + target date</b></td><td></td></tr><tr><td><b>Estimated total cost</b></td><td></td></tr><tr><td><b>Already saved</b></td><td></td></tr><tr><td><b>Months left</b></td><td></td></tr><tr><td><b>Monthly goal</b></td><td></td></tr></table>
+<p class="tip"><b>Review monthly, adjust once.</b> Behind? Raise the automatic transfer a little or move the date. Ahead? Book the flight earlier and let the fund refill.</p></section><section><h2>8. Travel Deals and Discount Research Checklist</h2>
+<h3>Where to look</h3><ul class='check'><li>Airline and hotel <b>direct sites</b> compared against aggregators</li><li>Fare calendars and flexible-date search (±3 days)</li><li>Price alerts set and checked weekly</li><li>Student, youth, senior, military, resident discounts</li><li>City passes: add up gate prices of attractions you will actually visit first</li><li>Free walking tours, museum free-entry days</li><li>Rail and bus passes priced against single tickets</li><li>Cashback and card offers applied after the best base price</li></ul>
+<h3>Is this deal real? The 2-minute check</h3><ul class='check'><li>Total price including taxes, baggage, seat fees</li><li>Dates, airports, times correct, including return and layovers</li><li>Cancellation and change terms read</li><li>Seller is the airline/hotel or a company you can name</li><li>Price checked in a private window and on a second site</li><li>No countdown pressure rushing you</li></ul>
+<table><tr><th>Deal</th><th>Where found</th><th>Total price</th><th>Terms</th><th>Booked? ✓</th></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></table>
+<p class="tip"><b>Golden rule:</b> write your walk-away price before you search.</p></section><section><h2>9. Travel Photography Guide</h2>
+<h3>Five habits</h3><ul><li><b>Light first:</b> first and last hour of daylight; shade at noon.</li><li><b>Clean the lens</b> every time you start shooting.</li><li><b>Tap to focus, slide exposure down</b> a touch.</li><li><b>Get closer.</b> Your feet are the best zoom.</li><li><b>One subject per photo.</b></li></ul>
+<h3>Composition in plain words</h3><ul><li><b>Rule of thirds:</b> grid lines, not dead centre.</li><li><b>Leading lines</b> pointing at your subject.</li><li><b>Frame within the frame:</b> arches, doorways, windows.</li><li><b>Foreground interest</b> in front of a view.</li><li><b>People for scale</b> in big landscapes.</li></ul>
+<h3>Shot list for every place</h3><ul class='check'><li>Wide establishing shot</li><li>The famous view, your way</li><li>Street-level detail (sign, door, market stall)</li><li>Food before the first bite</li><li>You, in the place</li><li>Golden-hour version of your favourite spot</li><li>The journey itself</li><li>One photo showing weather and mood</li></ul>
+<h3>Phone settings to change once</h3><ul><li>Grid on, highest resolution on, HDR/auto-HDR on.</li><li>Burst mode for movement and groups.</li><li>Portrait mode for people and food, normal for landscapes.</li><li>Back up over hotel Wi-Fi each night.</li></ul>
+<h3>Your shot list for this trip</h3><table><tr><th>Place</th><th>Shot I want</th><th>Best time</th><th>Done ✓</th></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></table></section><section><h2>10. Mobile Lightroom Presets — Preset Recipes</h2>
+<p class="tip"><b>How these presets work:</b> these are <b>preset recipes — the exact slider settings</b> for each look, not downloadable preset files. Dial them in once in the free Adobe Lightroom mobile app, save as your own preset, then apply in one tap/click forever. Adjust Exposure and White Balance per photo.</p>
+<p><b>Save a recipe as a preset:</b> open a photo, apply the settings, tap the three dots (top right) → Create Preset, name it, save. Next photo: Presets → Yours → tap.</p><h3>1 · Golden Hour Glow — <i>Warm sunset light, soft skin</i></h3><p class='settings'>Exposure +0.30 · Contrast −10 · Highlights −40 · Shadows +35 · Whites +10 · Blacks −15 · Temp +12 · Tint +6 · Vibrance +25 · Saturation −5 · Texture +10 · Clarity −8 · Dehaze −5 · Vignette −12</p><h3>2 · Bright &amp; Airy Travel — <i>Clean daylight, white buildings, cafés</i></h3><p class='settings'>Exposure +0.55 · Contrast −25 · Highlights −55 · Shadows +45 · Whites +25 · Blacks +20 · Temp −4 · Tint +2 · Vibrance +15 · Saturation −8 · Texture +5 · Clarity −12 · Dehaze −8 · Vignette 0</p><h3>3 · Teal Coast — <i>Sea, pools, beach days</i></h3><p class='settings'>Exposure +0.20 · Contrast +15 · Highlights −35 · Shadows +25 · Whites +15 · Blacks −20 · Temp −10 · Tint −6 · Vibrance +35 · Saturation +5 · Texture +15 · Clarity +10 · Dehaze +12 · Vignette −15 · HSL: Aqua hue −15, saturation +30; Blue saturation +20</p><h3>4 · City Contrast — <i>Streets, architecture, moody days</i></h3><p class='settings'>Exposure −0.10 · Contrast +30 · Highlights −45 · Shadows +20 · Whites +5 · Blacks −35 · Temp −6 · Tint +3 · Vibrance +10 · Saturation −12 · Texture +25 · Clarity +20 · Dehaze +18 · Vignette −25</p><h3>5 · Foodie Warm — <i>Markets, cafés, meals</i></h3><p class='settings'>Exposure +0.35 · Contrast +5 · Highlights −30 · Shadows +40 · Whites +10 · Blacks −10 · Temp +15 · Tint +8 · Vibrance +30 · Saturation +8 · Texture +20 · Clarity +8 · Dehaze 0 · Vignette −18 · HSL: Orange saturation +20, luminance +10</p><h3>6 · Soft Portrait — <i>People, selfies, couple shots</i></h3><p class='settings'>Exposure +0.40 · Contrast −20 · Highlights −40 · Shadows +50 · Whites +15 · Blacks +10 · Temp +8 · Tint +10 · Vibrance +18 · Saturation −10 · Texture −15 · Clarity −20 · Dehaze −10 · Vignette −10 · HSL: Orange saturation −15, luminance +20 (skin)</p><p class='tip'><b>Tune in 10 seconds:</b> check Exposure, Temp and Shadows only. Those three fix 90% of photos.</p></section><section><h2>11. Desktop Lightroom Presets — Preset Recipes</h2>
+<p class="tip"><b>How these presets work:</b> these are <b>preset recipes — the exact slider settings</b> for each look, not downloadable preset files. Dial them in once in Lightroom Classic / Lightroom desktop, save as your own preset, then apply in one tap/click forever. Adjust Exposure and White Balance per photo.</p>
+<p><b>Save a recipe as a preset:</b> Develop module, apply the settings, Presets panel → + → Create Preset, name it, tick the settings you changed.</p><h3>1 · Golden Hour Glow — <i>Sunsets, warm evenings</i></h3><p class='settings'>Exposure +0.30 · Contrast −10 · Highlights −40 · Shadows +35 · Whites +10 · Blacks −15 · Temp +800K from as-shot · Tint +6 · Vibrance +25 · Saturation −5 · Texture +10 · Clarity −8 · Dehaze −5 · Sharpening 60, Radius 1.0, Detail 25 · Noise Reduction 10 · Vignette −12, Midpoint 55 · Grain 15, Size 25, Roughness 50</p><h3>2 · Bright &amp; Airy Travel — <i>Daylight, interiors, white towns</i></h3><p class='settings'>Exposure +0.55 · Contrast −25 · Highlights −55 · Shadows +45 · Whites +25 · Blacks +20 · Temp −300K from as-shot · Tint +2 · Vibrance +15 · Saturation −8 · Texture +5 · Clarity −12 · Dehaze −8 · Sharpening 50 · Noise Reduction 15 · Vignette 0 · Grain 10</p><h3>3 · Teal Coast — <i>Sea and beach</i></h3><p class='settings'>Exposure +0.20 · Contrast +15 · Highlights −35 · Shadows +25 · Whites +15 · Blacks −20 · Temp −700K from as-shot · Tint −6 · Vibrance +35 · Saturation +5 · Texture +15 · Clarity +10 · Dehaze +12 · HSL Aqua: Hue −15, Sat +30; Blue Sat +20 · Sharpening 70 · Vignette −15 · Grain 0</p><h3>4 · City Contrast — <i>Streets and architecture</i></h3><p class='settings'>Exposure −0.10 · Contrast +30 · Highlights −45 · Shadows +20 · Whites +5 · Blacks −35 · Temp −400K from as-shot · Tint +3 · Vibrance +10 · Saturation −12 · Texture +25 · Clarity +20 · Dehaze +18 · Sharpening 80, Detail 35 · Vignette −25, Midpoint 45 · Grain 20</p><h3>5 · Foodie Warm — <i>Food and markets</i></h3><p class='settings'>Exposure +0.35 · Contrast +5 · Highlights −30 · Shadows +40 · Whites +10 · Blacks −10 · Temp +1000K from as-shot · Tint +8 · Vibrance +30 · Saturation +8 · Texture +20 · Clarity +8 · HSL Orange: Sat +20, Lum +10 · Sharpening 60 · Vignette −18 · Grain 12</p><h3>6 · Soft Portrait — <i>People</i></h3><p class='settings'>Exposure +0.40 · Contrast −20 · Highlights −40 · Shadows +50 · Whites +15 · Blacks +10 · Temp +500K from as-shot · Tint +10 · Vibrance +18 · Saturation −10 · Texture −15 · Clarity −20 · Dehaze −10 · HSL Orange: Sat −15, Lum +20 · Sharpening 40, Masking 60 · Noise Reduction 20 · Vignette −10 · Grain 15</p><h3>Batch-edit a whole trip</h3><p>Edit one photo, select the rest from the same light, click <b>Sync</b>. Export sRGB, quality 80, long edge 2048px for sharing; full size for print.</p></section><section><h2>12. Travel Photo Organisation Guide</h2>
+<h3>Folder system</h3><p><b>Travel / Year / Trip name /</b> then <b>01 Originals</b>, <b>02 Edited</b>, <b>03 Favourites</b> (best 20), <b>04 Shared</b>. Name trips like <b>2027-03 Lisbon</b> so they sort by date.</p>
+<h3>15-minute nightly routine</h3><ul class='check'><li>Back up today's photos to cloud over Wi-Fi</li><li>Delete blurry, duplicates, pocket shots</li><li>Favourite the best 5 of the day</li><li>One-line caption or location on favourites</li></ul>
+<h3>One-hour sort (within a week of home)</h3><ul class='check'><li>Move everything into the trip folder; confirm cloud backup matches</li><li>Best 20 into Favourites — 20 great beats 400 fine</li><li>Edit favourites with the preset recipes, export to Edited</li><li>One album or photo-book selection</li><li>Second backup: external drive or different cloud</li></ul>
+<h3>Naming and finding</h3><ul><li>Keep original names in Originals; rename favourites only: <b>Lisbon-01-tram-street</b>.</li><li>Use people/place search before building tag systems.</li><li>Screenshot bookings into the trip folder too.</li></ul>
+<p class="tip"><b>3-2-1 rule:</b> 3 copies, 2 storage types, 1 away from home (cloud counts).</p>
+<h3>My trip folders</h3><table><tr><th>Trip folder</th><th>Originals ✓</th><th>Favourites ✓</th><th>Edited ✓</th><th>Backed up ✓</th></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></table></section><section><h2>13. 100+ Google Maps Travel Pins</h2>
+<p class="tip"><b>How this works:</b> an organised pin-list system plus exact steps to save pins in <b>your own</b> Google Maps account. No pre-made links: every pin is a real place you chose, saved in your account, available offline. About 20 minutes per city.</p>
+<p><b>Save a pin:</b> search the place → <b>Save</b> → choose a list (one per category, e.g. 'Lisbon — Eat') → add a note (why, price hint, opening days). Before travel: profile → <b>Offline maps</b> → download the city.</p>
+<table><tr><th>Category — one Maps list each</th><th>Pin these 10+ places</th></tr><tr><td><b>1 · Stay &amp; essentials (10)</b></td><td>Your stay, nearest supermarket, pharmacy, ATM, laundromat, SIM shop, luggage storage, hospital/clinic, police station, transport hub</td></tr><tr><td><b>2 · Eat — everyday (10)</b></td><td>Bakery, market hall, cheap local lunch spot, street-food street, supermarket for picnics, coffee spot, ice-cream place, late-night food, breakfast place, one splurge restaurant</td></tr><tr><td><b>3 · See — the famous (10)</b></td><td>Top sights you genuinely want, each with opening days noted; save the ticket office entrance, not just the landmark</td></tr><tr><td><b>4 · See — free &amp; local (10)</b></td><td>Free viewpoints, parks, neighbourhoods to wander, free museum days, markets, street-art streets, beaches, river walks, sunset spots, sunrise spots</td></tr><tr><td><b>5 · Do — activities (10)</b></td><td>Tours meeting point, day-trip departure point, bike rental, boat pier, cooking class, beach club, sports rental, spa/baths, cinema, live-music venue</td></tr><tr><td><b>6 · Get around (10)</b></td><td>Airport/station, main metro or bus stops near your stay, ferry pier, bike-share docks, taxi rank, car rental, fuel stations on your route, parking, viewpoint lay-bys, border crossing if driving</td></tr><tr><td><b>7 · Shop &amp; souvenirs (10)</b></td><td>Local market, craft shops, bookshop, supermarket for edible souvenirs, outlet or discount store, pharmacy for local products, flea market, design store, music shop, post office</td></tr><tr><td><b>8 · Photo spots (10)</b></td><td>Golden-hour viewpoint, famous street, colourful neighbourhood, reflection spot (water/glass), high point, doorway/arch framing shot, market colour shot, night-lights spot, your stay's street, departure-day farewell shot</td></tr><tr><td><b>9 · Day trips (10)</b></td><td>Nearby towns, beaches, nature spots and villages within 90 minutes, each with how to get there in the note</td></tr><tr><td><b>10 · Backup &amp; rainy day (10)</b></td><td>Museums, galleries, covered markets, cafés to work from, library, shopping centre, aquarium, indoor food hall, cinema, your stay (always pinned)</td></tr></table>
+<h3>Pin tracker (one row per city)</h3><table><tr><th>City</th><th>Lists created ✓</th><th>Pins saved</th><th>Offline map ✓</th><th>Notes</th></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></table>
+<h3>My pins for this city — write them here, then save in Maps</h3><table><tr><th>Category</th><th>Place</th><th>Why I saved it</th><th>Saved in Maps ✓</th></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></table>
+<h3>Pin like a pro</h3><ul><li><b>Note the why</b> on every pin.</li><li><b>Star your top 5</b> per city.</li><li><b>Share the list</b> with travel companions.</li><li><b>After the trip</b> rename the list with the year and keep it.</li></ul></section><section><h2>14. Future Trip Ideas and Inspiration Worksheet</h2>
+<table><tr><th>Dream trip</th><th>Why it calls you</th><th>Best months</th><th>Rough cost</th><th>First step</th></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></table>
+<h3>Score your shortlist (1–5 each)</h3><table><tr><th>Trip</th><th>Excitement</th><th>Affordability</th><th>Ease</th><th>Season fit</th><th>Total</th></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<h3>Inspiration prompts</h3><table><tr><th>Prompt</th><th>Your answer</th></tr><tr><td><b>A place from a film, book or photo you cannot forget</b></td><td></td></tr><tr><td><b>The best meal of your life, eaten where it comes from</b></td><td></td></tr><tr><td><b>A landscape you have never stood in</b></td><td></td></tr><tr><td><b>A festival or event worth travelling for (+ month)</b></td><td></td></tr><tr><td><b>Somewhere a friend loved, done your way</b></td><td></td></tr><tr><td><b>The trip that fits the budget you already have saved</b></td><td></td></tr></table>
+<h3>From idea to booked</h3><p>Pick the highest scorer. Set the monthly goal in the Monthly Savings Tracker, start a pin list, set one fare alert. A dream with a savings goal, a map and a price alert is a plan with a date missing.</p>
+<table><tr><th>Chosen trip</th><th>Target date</th><th>Monthly saving</th><th>Fare alert set ✓</th><th>First pin saved ✓</th></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></table>
+<p class="tip"><b>Plan smarter. Spend wisely. Travel more.</b> Pair this pack with DO THE JOB to plan the trip in front of you and LEARN to plan it well. Then copy a fresh master and go again.</p></section>
+<p><b>Plan smarter. Spend wisely. Travel more.</b></p></section>
+</div>
+<script>
+const box=document.getElementById('editable'); const key='budget-travel-planner-edits-v1';
+const saved=localStorage.getItem(key); if(saved) box.innerHTML=saved;
+let timer; box.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>localStorage.setItem(key,box.innerHTML),400)});
+function clearSaved(){if(confirm('Clear all your edits on this device?')){localStorage.removeItem(key);location.reload()}}
+</script></body></html>
