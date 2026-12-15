@@ -21,7 +21,8 @@ details{background:#fff;border-radius:14px;padding:14px 16px;margin:0 0 10px;box
 /* Guided tour */
 #tourHelpBtn{position:absolute;top:16px;right:16px;background:#ff5a2e;color:#fff;border-radius:99px;padding:10px 14px;min-height:44px;font-size:14px}
 header{position:relative;padding-right:150px}
-#tourSpot{position:fixed;z-index:90;border:3px solid #ff5a2e;border-radius:14px;box-shadow:0 0 0 9999px rgba(0,20,50,.72);pointer-events:none;transition:all .25s}
+.tourDim{position:fixed;z-index:89;background:rgba(0,20,50,.72);pointer-events:none}
+#tourSpot{position:fixed;z-index:90;border:3px solid #ff5a2e;border-radius:14px;pointer-events:none}
 #tourCard{position:fixed;z-index:95;background:#fff;color:#16233c;border-radius:16px;padding:16px;width:min(340px,calc(100vw - 24px));box-shadow:0 12px 40px rgba(0,0,0,.35)}
 #tourCard h3{margin:0 0 6px;font-size:18px;color:#001b41}#tourCard p{margin:0 0 12px;line-height:1.5;font-size:15px}
 #tourArrow{position:fixed;z-index:94;width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;pointer-events:none}
@@ -29,7 +30,7 @@ header{position:relative;padding-right:150px}
 .tourBtns{display:flex;gap:8px;align-items:center}.tourBtns button{min-height:48px;padding:12px 16px}
 #tourSkip{background:transparent;color:#5b6b82;padding:12px 8px}.tourDots{display:flex;gap:6px;margin:0 0 12px}.tourDots i{width:9px;height:9px;border-radius:99px;background:#d5deeb}.tourDots i.on{background:#ff5a2e}
 #tourStep{font-size:12px;font-weight:800;color:#c63d14;letter-spacing:.4px;text-transform:uppercase;margin-bottom:6px}
-@media print{#tourSpot,#tourCard,#tourArrow,#tourHelpBtn{display:none!important}}
+@media print{#tourSpot,#tourCard,#tourArrow,#tourHelpBtn,.tourDim{display:none!important}}
 
 @media print{nav,header .noprint,button{display:none!important}body{padding:0;background:#fff}main{max-width:none}.card{box-shadow:none;border:1px solid #ddd}}
 </style></head><body>
@@ -48,7 +49,7 @@ const PINS=['Stay','Eat','See','Do','Transport','Photo spots','Free things','Mar
 function blankTrip(name='My trip'){return{id:uid(),name,destination:'',start:'',end:'',currency:'$',totalBudget:'',type:'Holiday',travellers:'',days:[],expenses:[],budget:[{name:'Flights',planned:''},{name:'Stay',planned:''},{name:'Food',planned:''},{name:'Transport',planned:''},{name:'Activities',planned:''},{name:'Shopping',planned:''},{name:'Buffer',planned:''}],bookings:[],packing:PACK.map(x=>({id:uid(),text:x,done:false})),pretrip:PRE.map(x=>({id:uid(),text:x,done:false})),documents:DOCS.map(x=>({id:uid(),text:x,done:false})),deals:DEALS.map(x=>({id:uid(),text:x,done:false})),pins:PINS.map(x=>({id:uid(),text:x+' — save 10+ places',done:false})),bucket:[],research:{bestTime:'',stayArea:'',transport:'',food:'',free:'',notes:''},stays:[],ideas:[],emergency:[],daily:{date:'',top1:'',top2:'',top3:'',notes:''},future:[]}}
 let S; try{S=JSON.parse(localStorage.getItem('btp-app-v1'))}catch(e){}
 if(!S||!S.trips){const t=blankTrip();S={trips:[t],active:t.id,view:'home',savings:{goal:'',ticks:[],months:[]}}}
-function save(){localStorage.setItem('btp-app-v1',JSON.stringify(S)); if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
+let persistAsked=false;function save(){try{localStorage.setItem('btp-app-v1',JSON.stringify(S))}catch(e){} if(!persistAsked){persistAsked=true;if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}}
 const trip=()=>S.trips.find(t=>t.id===S.active)||S.trips[0];
 const money=n=>trip().currency+Number(n||0).toLocaleString(undefined,{maximumFractionDigits:2});
 const sum=a=>a.reduce((x,y)=>x+Number(y||0),0);
@@ -157,38 +158,51 @@ const TOUR=[
 ];
 let tourIdx=0,tourEls=null;
 function tourSeen(){try{localStorage.setItem('btp-tour-seen','1')}catch(e){}}
+function ensureTourEls(){
+ if(tourEls)return tourEls;
+ const dims=[0,1,2,3].map(()=>{const d=document.createElement('div');d.className='tourDim';document.body.appendChild(d);return d});
+ const spot=document.createElement('div');spot.id='tourSpot';
+ const arrow=document.createElement('div');arrow.id='tourArrow';
+ const card=document.createElement('div');card.id='tourCard';card.setAttribute('role','dialog');card.setAttribute('aria-label','Guided tour');
+ document.body.append(spot,arrow,card);
+ tourEls={dims,spot,arrow,card};
+ window.addEventListener('resize',positionTour);
+ return tourEls;
+}
 window.startTour=()=>{tourIdx=0;showTourStep()};
-window.endTour=()=>{tourSeen();if(tourEls){tourEls.spot.remove();tourEls.card.remove();tourEls.arrow.remove();tourEls=null}window.removeEventListener('resize',positionTour)};
+window.endTour=()=>{tourSeen();if(tourEls){tourEls.dims.forEach(d=>d.remove());tourEls.spot.remove();tourEls.card.remove();tourEls.arrow.remove();tourEls=null}window.removeEventListener('resize',positionTour)};
 window.tourNext=()=>{if(tourIdx>=TOUR.length-1){endTour();go('home')}else{tourIdx++;showTourStep()}};
 window.tourBack=()=>{if(tourIdx>0){tourIdx--;showTourStep()}};
 function showTourStep(){
  const step=TOUR[tourIdx];
- if(S.view!==step.view){S.view=step.view;save();render()}
- setTimeout(()=>{
-  const target=document.querySelector(step.sel);
-  if(!target){tourIdx++;if(tourIdx<TOUR.length)showTourStep();else endTour();return}
-  target.scrollIntoView({block:'center',behavior:'smooth'});
-  if(!tourEls){
-    const spot=document.createElement('div');spot.id='tourSpot';
-    const arrow=document.createElement('div');arrow.id='tourArrow';
-    const card=document.createElement('div');card.id='tourCard';card.setAttribute('role','dialog');card.setAttribute('aria-label','Guided tour');
-    document.body.append(spot,arrow,card);tourEls={spot,arrow,card};
-    window.addEventListener('resize',positionTour);
-  }
-  tourEls.card.innerHTML=`<div id="tourStep">Step ${tourIdx+1} of ${TOUR.length}</div><h3>${step.title}</h3><p>${step.text}</p><div class="tourDots">${TOUR.map((_,i)=>`<i class="${i===tourIdx?'on':''}"></i>`).join('')}</div><div class="tourBtns"><button id="tourSkip" onclick="endTour()">Skip</button><span style="flex:1"></span>${tourIdx>0?'<button class="secondary" onclick="tourBack()">Back</button>':''}<button onclick="tourNext()">${tourIdx===TOUR.length-1?'Done ✓':'Next →'}</button></div>`;
-  setTimeout(positionTour,350);
- },60);
+ if(S.view!==step.view){S.view=step.view;render()}
+ const target=document.querySelector(step.sel);
+ if(!target){if(tourIdx<TOUR.length-1){tourIdx++;showTourStep()}else endTour();return}
+ const els=ensureTourEls();
+ // Card content first, synchronously: buyer sees the note immediately.
+ els.card.innerHTML=`<div id="tourStep">Step ${tourIdx+1} of ${TOUR.length}</div><h3>${step.title}</h3><p>${step.text}</p><div class="tourDots">${TOUR.map((_,i)=>`<i class="${i===tourIdx?'on':''}"></i>`).join('')}</div><div class="tourBtns"><button id="tourSkip" onclick="endTour()">Skip</button><span style="flex:1"></span>${tourIdx>0?'<button class="secondary" onclick="tourBack()">Back</button>':''}<button onclick="tourNext()">${tourIdx===TOUR.length-1?'Done ✓':'Next →'}</button></div>`;
+ // Instant scroll only if target is off-screen; no smooth animation to wait for.
+ const r0=target.getBoundingClientRect();
+ if(r0.top<70||r0.bottom>window.innerHeight-90)target.scrollIntoView({block:'center',behavior:'auto'});
+ positionTour();
 }
 function positionTour(){
  if(!tourEls)return;
  const step=TOUR[tourIdx],target=document.querySelector(step.sel);
  if(!target)return;
- const r=target.getBoundingClientRect(),pad=6;
- Object.assign(tourEls.spot.style,{left:(r.left-pad)+'px',top:(r.top-pad)+'px',width:(r.width+pad*2)+'px',height:(r.height+pad*2)+'px'});
+ const r=target.getBoundingClientRect(),pad=6,W=window.innerWidth,H=window.innerHeight;
+ const x=Math.max(0,r.left-pad),y=Math.max(0,r.top-pad),w=Math.min(W-x,r.width+pad*2),h=Math.min(H-y,r.height+pad*2);
+ const dims=tourEls.dims;
+ // Four cheap dim panels around the highlight (no giant box-shadow repaint).
+ Object.assign(dims[0].style,{left:'0px',top:'0px',width:W+'px',height:y+'px'});
+ Object.assign(dims[1].style,{left:'0px',top:(y+h)+'px',width:W+'px',height:Math.max(0,H-y-h)+'px'});
+ Object.assign(dims[2].style,{left:'0px',top:y+'px',width:x+'px',height:h+'px'});
+ Object.assign(dims[3].style,{left:(x+w)+'px',top:y+'px',width:Math.max(0,W-x-w)+'px',height:h+'px'});
+ Object.assign(tourEls.spot.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
  const card=tourEls.card,cw=card.offsetWidth,ch=card.offsetHeight;
- const below=r.bottom+18+ch<window.innerHeight-86;
+ const below=r.bottom+18+ch<H-86;
  const top=below?r.bottom+18:Math.max(12,r.top-18-ch);
- const left=Math.min(Math.max(12,r.left+r.width/2-cw/2),window.innerWidth-cw-12);
+ const left=Math.min(Math.max(12,r.left+r.width/2-cw/2),W-cw-12);
  Object.assign(card.style,{left:left+'px',top:top+'px'});
  const arrow=tourEls.arrow;arrow.className=below?'up':'down';arrow.id='tourArrow';
  const ax=Math.min(Math.max(left+18,r.left+r.width/2-12),left+cw-42);
@@ -196,5 +210,5 @@ function positionTour(){
 }
 
 save();render();
-try{if(!localStorage.getItem('btp-tour-seen'))setTimeout(startTour,700)}catch(e){}
+try{if(!localStorage.getItem('btp-tour-seen'))startTour()}catch(e){}
 </script></body></html>
