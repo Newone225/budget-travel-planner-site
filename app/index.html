@@ -17,9 +17,23 @@ label{font-weight:700;font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap}.
 nav{position:fixed;left:0;right:0;bottom:0;background:#001b41;display:flex;z-index:20;padding-bottom:env(safe-area-inset-bottom)}nav button{flex:1;background:transparent;border-radius:0;padding:13px 2px;font-size:13px;color:#c9d4ea}nav button.active{color:#fff;box-shadow:inset 0 4px 0 #ff5a2e}
 details{background:#fff;border-radius:14px;padding:14px 16px;margin:0 0 10px;box-shadow:0 3px 12px rgba(0,27,65,.06)}summary{font-weight:800;color:#001b41;cursor:pointer;padding:4px 0}.guide{white-space:pre-wrap;line-height:1.55;font-size:15px}
 .badge{display:inline-block;background:#fff1ec;color:#c63d14;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800}.total{font-size:24px;font-weight:900;color:#001b41}
+
+/* Guided tour */
+#tourHelpBtn{position:absolute;top:16px;right:16px;background:#ff5a2e;color:#fff;border-radius:99px;padding:10px 14px;min-height:44px;font-size:14px}
+header{position:relative;padding-right:150px}
+#tourSpot{position:fixed;z-index:90;border:3px solid #ff5a2e;border-radius:14px;box-shadow:0 0 0 9999px rgba(0,20,50,.72);pointer-events:none;transition:all .25s}
+#tourCard{position:fixed;z-index:95;background:#fff;color:#16233c;border-radius:16px;padding:16px;width:min(340px,calc(100vw - 24px));box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#tourCard h3{margin:0 0 6px;font-size:18px;color:#001b41}#tourCard p{margin:0 0 12px;line-height:1.5;font-size:15px}
+#tourArrow{position:fixed;z-index:94;width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;pointer-events:none}
+#tourArrow.up{border-bottom:14px solid #fff}#tourArrow.down{border-top:14px solid #fff}
+.tourBtns{display:flex;gap:8px;align-items:center}.tourBtns button{min-height:48px;padding:12px 16px}
+#tourSkip{background:transparent;color:#5b6b82;padding:12px 8px}.tourDots{display:flex;gap:6px;margin:0 0 12px}.tourDots i{width:9px;height:9px;border-radius:99px;background:#d5deeb}.tourDots i.on{background:#ff5a2e}
+#tourStep{font-size:12px;font-weight:800;color:#c63d14;letter-spacing:.4px;text-transform:uppercase;margin-bottom:6px}
+@media print{#tourSpot,#tourCard,#tourArrow,#tourHelpBtn{display:none!important}}
+
 @media print{nav,header .noprint,button{display:none!important}body{padding:0;background:#fff}main{max-width:none}.card{box-shadow:none;border:1px solid #ddd}}
 </style></head><body>
-<header><h1>Budget Travel <span class="coral">Planner</span></h1><p>Plan smarter. Spend wisely. Travel more.</p><p class="noprint" style="font-size:13px">🔒 Your data stays on this device. No account. Works offline.</p></header>
+<header><h1>Budget Travel <span class="coral">Planner</span></h1><p>Plan smarter. Spend wisely. Travel more.</p><p class="noprint" style="font-size:13px">🔒 Your data stays on this device. No account. Works offline.</p><button id="tourHelpBtn" class="noprint" onclick="startTour()">? How to use</button></header>
 <main id="app"></main>
 <nav id="nav"></nav>
 <script src="content.js"></script>
@@ -50,7 +64,7 @@ window.addSimple=(k,keys)=>{const o={id:uid()};keys.split(',').forEach(x=>o[x]=$
 const VIEWS={};
 VIEWS.home=()=>{const t=trip(),d=daysTo(t.start),spent=sum(t.expenses.map(e=>e.amount));return `
 <div class="card"><h2>Your trips</h2><label>Open trip</label><select onchange="S.active=this.value;save();render()">${S.trips.map(x=>`<option value="${x.id}" ${x.id===t.id?'selected':''}>${esc(x.name)}${x.destination?' — '+esc(x.destination):''}</option>`).join('')}</select>
-<div class="row"><button onclick="newTrip()">＋ New trip</button><button class="secondary" onclick="duplicateTrip()">Copy trip (reusable)</button><button class="danger" onclick="deleteTrip()">Delete trip</button></div>
+<div class="row"><button id="tourNewTrip" onclick="newTrip()">＋ New trip</button><button class="secondary" onclick="duplicateTrip()">Copy trip (reusable)</button><button class="danger" onclick="deleteTrip()">Delete trip</button></div>
 <p class="muted">Trip types cover reusable, multiple destination, weekend getaway, road trip and international planners. Pick the type below and plan the same way.</p></div>
 <div class="card"><h2>${esc(t.name)}</h2><span class="badge">${d===null?'Set your start date':d>0?d+' days to go':d===0?'Trip starts today!':'Trip started / finished'}</span>
 <p class="total">${money(spent)} spent</p><p class="muted">Budget: ${t.totalBudget?money(t.totalBudget):'not set'} ${t.totalBudget?'• Left: '+money(t.totalBudget-spent):''}</p>
@@ -66,7 +80,7 @@ VIEWS.home=()=>{const t=trip(),d=daysTo(t.start),spent=sum(t.expenses.map(e=>e.a
 <button class="tile" onclick="go('learn')"><b>📖 Learn</b><span>Guides, read offline</span></button>
 <button class="tile" onclick="go('more')"><b>✨ Keep Going</b><span>Savings, ideas, photo guides</span></button>
 <button class="tile" onclick="go('settings')"><b>📱 App & backup</b><span>Install, export, print</span></button></div>
-<div class="card"><h2>Install this app</h2><p class="muted"><b>Android:</b> tap Install if shown, or browser menu → Install app / Add to Home screen.<br><b>iPhone:</b> Share button → Add to Home Screen.<br>Open it once online. After that it works offline. Your data stays on this device only.</p><button id="installBtn" class="secondary" style="display:none">Install app</button></div>`};
+<div class="card" id="tourInstall"><h2>Install this app</h2><p class="muted"><b>Android:</b> tap Install if shown, or browser menu → Install app / Add to Home screen.<br><b>iPhone:</b> Share button → Add to Home Screen.<br>Open it once online. After that it works offline. Your data stays on this device only.</p><button id="installBtn" class="secondary" style="display:none">Install app</button></div>`};
 window.newTrip=()=>{const t=blankTrip('New trip');S.trips.push(t);S.active=t.id;save();render()};
 window.duplicateTrip=()=>{const c=JSON.parse(JSON.stringify(trip()));c.id=uid();c.name+=' (copy)';S.trips.push(c);S.active=c.id;save();render()};
 window.deleteTrip=()=>{if(S.trips.length<2)return alert('Keep at least one trip.');if(confirm('Delete this trip and its records on this device?')){S.trips=S.trips.filter(t=>t.id!==S.active);S.active=S.trips[0].id;save();render()}};
@@ -116,18 +130,71 @@ ${guideList(window.BTP_CONTENT.keep)}
 ${simpleList('future','Future trip ideas & inspiration',[{k:'name',l:'Idea / destination'},{k:'notes',l:'Why / rough budget / best season'}])}`};
 window.addSaving=()=>{const month=$('#svMonth').value.trim(),amount=$('#svAmt').value;if(month&&amount){S.savings.months.push({month,amount});save();render()}};
 VIEWS.settings=()=>`<div class="card"><h2>App, backup & privacy</h2><p class="muted">🔒 Everything you type stays on this device. No account, no server database, no analytics, no trackers. Export a backup before changing phones or clearing browser data.</p>
-<div class="row"><button onclick="exportBackup()">⬇ Export backup</button><button class="secondary" onclick="document.getElementById('importFile').click()">⬆ Import backup</button></div>
+<div class="row"><button id="tourExport" onclick="exportBackup()">⬇ Export backup</button><button class="secondary" onclick="document.getElementById('importFile').click()">⬆ Import backup</button></div>
 <input id="importFile" type="file" accept="application/json" style="display:none" onchange="importBackup(this)">
 <p></p><button class="secondary" onclick="window.print()">🖨 Print / Save PDF</button>
 <h3>Install</h3><p class="muted"><b>Android:</b> browser menu → Install app / Add to Home screen.<br><b>iPhone:</b> Share → Add to Home Screen.<br>Open once online, then it works offline.</p>
-<h3>Honest labels</h3><p class="muted">Lightroom presets are written recipes. Google Maps pins are a save-it-yourself system. The tutorial is a guide/script. Canva and PDF versions remain in your bundle.</p></div>`;
+<h3>How to use</h3><p class="muted">See the guided tour again, with arrows showing what each part does.</p><button class="secondary" onclick="startTour()">▶ Replay guided tour</button><h3>Honest labels</h3><p class="muted">Lightroom presets are written recipes. Google Maps pins are a save-it-yourself system. The tutorial is a guide/script. Canva and PDF versions remain in your bundle.</p></div>`;
 window.exportBackup=()=>{const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='budget-travel-planner-backup.json';a.click();URL.revokeObjectURL(a.href)};
 window.importBackup=input=>{const f=input.files[0];if(!f)return;f.text().then(txt=>{const data=JSON.parse(txt);if(!data.trips)throw 0;S=data;save();render();alert('Backup imported.')}).catch(()=>alert('That file is not a valid backup.'))};
 const NAV=[['home','🏠 Home'],['itinerary','🗓 Itinerary'],['budget','💰 Budget'],['lists','✅ Lists'],['learn','📖 Learn']];
 window.go=v=>{S.view=v;save();render();window.scrollTo(0,0)};
-function render(){$('#app').innerHTML=(VIEWS[S.view]||VIEWS.home)();bindTrip();$('#nav').innerHTML=NAV.map(([v,l])=>`<button class="${S.view===v||(v==='learn'&&S.view==='more')?'active':''}" onclick="go('${v}')">${l}</button>`).join('');setupInstall()}
+function render(){$('#app').innerHTML=(VIEWS[S.view]||VIEWS.home)();bindTrip();$('#nav').innerHTML=NAV.map(([v,l])=>`<button data-nav="${v}" class="${S.view===v||(v==='learn'&&S.view==='more')?'active':''}" onclick="go('${v}')">${l}</button>`).join('');setupInstall()}
 let deferredInstall=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;setupInstall()});
 function setupInstall(){const b=$('#installBtn');if(b&&deferredInstall){b.style.display='block';b.onclick=()=>deferredInstall.prompt()}}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* Guided tour: arrows + notes, first open + replay */
+const TOUR=[
+ {view:'home',sel:'#tourInstall',title:'Welcome! Start here 👋',text:'Add this app to your home screen so it opens like a normal app. Open it once with internet, then it works offline. Your data stays on this phone only.'},
+ {view:'home',sel:'#tourNewTrip',title:'Create your trip ✈️',text:'Tap New trip, then fill in the name, destination, dates and budget below. You can keep many trips and copy one to reuse it.'},
+ {view:'home',sel:'[data-nav="itinerary"]',title:'Itinerary 🗓',text:'This is for your plan by day. Add each day, then activities with time, cost and place. Your Top 3 for the day is here too.'},
+ {view:'home',sel:'[data-nav="budget"]',title:'Budget 💰',text:'Plan your money here and add expenses as you spend. Totals add up by themselves, and you can split costs with travel partners.'},
+ {view:'home',sel:'[data-nav="lists"]',title:'Lists ✅',text:'Packing, pre-trip, documents and bookings live here. Tick things off as you pack. Add your own items any time.'},
+ {view:'home',sel:'[data-nav="learn"]',title:'Learn 📖',text:'Guides for cheaper flights, stays and budgets. They are saved inside the app, so you can read them offline.'},
+ {view:'settings',sel:'#tourExport',title:'Protect your records ⬇',text:'Your records save on this phone only. Tap Export backup to save a copy file. Import it if you change phones.'},
+ {view:'home',sel:'#tourHelpBtn',title:'Need help again? ?',text:'Tap How to use any time to see this tour again. That is everything. Enjoy your trip!'}
+];
+let tourIdx=0,tourEls=null;
+function tourSeen(){try{localStorage.setItem('btp-tour-seen','1')}catch(e){}}
+window.startTour=()=>{tourIdx=0;showTourStep()};
+window.endTour=()=>{tourSeen();if(tourEls){tourEls.spot.remove();tourEls.card.remove();tourEls.arrow.remove();tourEls=null}window.removeEventListener('resize',positionTour)};
+window.tourNext=()=>{if(tourIdx>=TOUR.length-1){endTour();go('home')}else{tourIdx++;showTourStep()}};
+window.tourBack=()=>{if(tourIdx>0){tourIdx--;showTourStep()}};
+function showTourStep(){
+ const step=TOUR[tourIdx];
+ if(S.view!==step.view){S.view=step.view;save();render()}
+ setTimeout(()=>{
+  const target=document.querySelector(step.sel);
+  if(!target){tourIdx++;if(tourIdx<TOUR.length)showTourStep();else endTour();return}
+  target.scrollIntoView({block:'center',behavior:'smooth'});
+  if(!tourEls){
+    const spot=document.createElement('div');spot.id='tourSpot';
+    const arrow=document.createElement('div');arrow.id='tourArrow';
+    const card=document.createElement('div');card.id='tourCard';card.setAttribute('role','dialog');card.setAttribute('aria-label','Guided tour');
+    document.body.append(spot,arrow,card);tourEls={spot,arrow,card};
+    window.addEventListener('resize',positionTour);
+  }
+  tourEls.card.innerHTML=`<div id="tourStep">Step ${tourIdx+1} of ${TOUR.length}</div><h3>${step.title}</h3><p>${step.text}</p><div class="tourDots">${TOUR.map((_,i)=>`<i class="${i===tourIdx?'on':''}"></i>`).join('')}</div><div class="tourBtns"><button id="tourSkip" onclick="endTour()">Skip</button><span style="flex:1"></span>${tourIdx>0?'<button class="secondary" onclick="tourBack()">Back</button>':''}<button onclick="tourNext()">${tourIdx===TOUR.length-1?'Done ✓':'Next →'}</button></div>`;
+  setTimeout(positionTour,350);
+ },60);
+}
+function positionTour(){
+ if(!tourEls)return;
+ const step=TOUR[tourIdx],target=document.querySelector(step.sel);
+ if(!target)return;
+ const r=target.getBoundingClientRect(),pad=6;
+ Object.assign(tourEls.spot.style,{left:(r.left-pad)+'px',top:(r.top-pad)+'px',width:(r.width+pad*2)+'px',height:(r.height+pad*2)+'px'});
+ const card=tourEls.card,cw=card.offsetWidth,ch=card.offsetHeight;
+ const below=r.bottom+18+ch<window.innerHeight-86;
+ const top=below?r.bottom+18:Math.max(12,r.top-18-ch);
+ const left=Math.min(Math.max(12,r.left+r.width/2-cw/2),window.innerWidth-cw-12);
+ Object.assign(card.style,{left:left+'px',top:top+'px'});
+ const arrow=tourEls.arrow;arrow.className=below?'up':'down';arrow.id='tourArrow';
+ const ax=Math.min(Math.max(left+18,r.left+r.width/2-12),left+cw-42);
+ Object.assign(arrow.style,{left:ax+'px',top:(below?r.bottom+4:r.top-18)+'px'});
+}
+
 save();render();
+try{if(!localStorage.getItem('btp-tour-seen'))setTimeout(startTour,700)}catch(e){}
 </script></body></html>
