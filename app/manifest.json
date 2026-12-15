@@ -1,0 +1,15 @@
+{
+  "name": "Budget Travel Planner",
+  "short_name": "Travel Planner",
+  "description": "Plan smarter. Spend wisely. Travel more. Offline trip planner, budget tracker and guides. Your data stays on your device.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#001b41",
+  "theme_color": "#001b41",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

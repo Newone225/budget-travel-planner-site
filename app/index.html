@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Budget Travel Planner</title><meta name="theme-color" content="#001b41"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#eef2f7;color:#16233c;padding-bottom:86px}
+header{background:#001b41;color:#fff;padding:20px 18px 16px}header h1{margin:0;font-size:26px;line-height:1.1}header p{margin:6px 0 0;color:#c9d4ea}.coral{color:#ff6b35}
+main{max-width:860px;margin:0 auto;padding:16px}.card{background:#fff;border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:0 4px 18px rgba(0,27,65,.08)}
+h2{margin:0 0 10px;font-size:21px;color:#001b41}h3{margin:14px 0 8px;color:#001b41}.muted{color:#5b6b82;font-size:14px;line-height:1.45}
+button,input,select,textarea{font:inherit}button{background:#ff5a2e;color:#fff;border:0;border-radius:12px;padding:13px 16px;font-weight:700;min-height:48px;cursor:pointer}
+button.secondary{background:#e8eef7;color:#001b41}button.danger{background:#fff;color:#c62828;border:1px solid #efb3ae;padding:9px 12px;min-height:42px}
+input,select,textarea{width:100%;padding:13px;border:1.5px solid #cbd6e6;border-radius:12px;background:#fff;margin:4px 0 10px}textarea{min-height:84px}
+label{font-weight:700;font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:#001b41;color:#fff;border-radius:16px;padding:16px;text-align:left;min-height:92px}.tile b{display:block;font-size:17px;margin-bottom:5px}.tile span{color:#c9d4ea;font-size:13px;font-weight:400}
+.item{border:1px solid #dde5f0;border-radius:14px;padding:12px;margin:10px 0;background:#fbfcfe}.item b{color:#001b41}.small{font-size:13px;color:#5b6b82;line-height:1.45;white-space:pre-wrap}
+.check{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #edf1f7}.check input{width:26px;height:26px;flex:none;margin:0}.done{text-decoration:line-through;color:#7a8799}
+.progress{height:14px;background:#e8eef7;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:#ff5a2e}
+nav{position:fixed;left:0;right:0;bottom:0;background:#001b41;display:flex;z-index:20;padding-bottom:env(safe-area-inset-bottom)}nav button{flex:1;background:transparent;border-radius:0;padding:13px 2px;font-size:13px;color:#c9d4ea}nav button.active{color:#fff;box-shadow:inset 0 4px 0 #ff5a2e}
+details{background:#fff;border-radius:14px;padding:14px 16px;margin:0 0 10px;box-shadow:0 3px 12px rgba(0,27,65,.06)}summary{font-weight:800;color:#001b41;cursor:pointer;padding:4px 0}.guide{white-space:pre-wrap;line-height:1.55;font-size:15px}
+.badge{display:inline-block;background:#fff1ec;color:#c63d14;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800}.total{font-size:24px;font-weight:900;color:#001b41}
+@media print{nav,header .noprint,button{display:none!important}body{padding:0;background:#fff}main{max-width:none}.card{box-shadow:none;border:1px solid #ddd}}
+</style></head><body>
+<header><h1>Budget Travel <span class="coral">Planner</span></h1><p>Plan smarter. Spend wisely. Travel more.</p><p class="noprint" style="font-size:13px">🔒 Your data stays on this device. No account. Works offline.</p></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script src="content.js"></script>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const PACK=['Passport / ID','Tickets and bookings','Phone and charger','Power bank','Adapter','Wallet and cards','Cash','Toiletries','Medicines','Comfortable shoes','Weather layer','Reusable bottle','Snacks','Earphones'];
+const PRE=['Check passport validity','Book transport','Book stay','Check visa/entry rules','Travel insurance','Tell bank about travel','Download offline maps','Save emergency contacts','Confirm bookings','Pack bags','Charge devices','Set out-of-office'];
+const DOCS=['Passport','Visa','Flight tickets','Hotel bookings','Travel insurance','ID / driving licence','Vaccination records','Emergency contacts copy'];
+const DEALS=['Compare dates','Check nearby airports','Set price alerts','Check baggage fees','Compare total price, not headline','Check cancellation terms','Look for student/member discounts','Book direct if same price'];
+const PINS=['Stay','Eat','See','Do','Transport','Photo spots','Free things','Markets','Day trips','Emergency / help'];
+function blankTrip(name='My trip'){return{id:uid(),name,destination:'',start:'',end:'',currency:'$',totalBudget:'',type:'Holiday',travellers:'',days:[],expenses:[],budget:[{name:'Flights',planned:''},{name:'Stay',planned:''},{name:'Food',planned:''},{name:'Transport',planned:''},{name:'Activities',planned:''},{name:'Shopping',planned:''},{name:'Buffer',planned:''}],bookings:[],packing:PACK.map(x=>({id:uid(),text:x,done:false})),pretrip:PRE.map(x=>({id:uid(),text:x,done:false})),documents:DOCS.map(x=>({id:uid(),text:x,done:false})),deals:DEALS.map(x=>({id:uid(),text:x,done:false})),pins:PINS.map(x=>({id:uid(),text:x+' — save 10+ places',done:false})),bucket:[],research:{bestTime:'',stayArea:'',transport:'',food:'',free:'',notes:''},stays:[],ideas:[],emergency:[],daily:{date:'',top1:'',top2:'',top3:'',notes:''},future:[]}}
+let S; try{S=JSON.parse(localStorage.getItem('btp-app-v1'))}catch(e){}
+if(!S||!S.trips){const t=blankTrip();S={trips:[t],active:t.id,view:'home',savings:{goal:'',ticks:[],months:[]}}}
+function save(){localStorage.setItem('btp-app-v1',JSON.stringify(S)); if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
+const trip=()=>S.trips.find(t=>t.id===S.active)||S.trips[0];
+const money=n=>trip().currency+Number(n||0).toLocaleString(undefined,{maximumFractionDigits:2});
+const sum=a=>a.reduce((x,y)=>x+Number(y||0),0);
+function daysTo(d){if(!d)return null;const ms=new Date(d+'T00:00:00')-new Date(new Date().toDateString());return Math.round(ms/86400000)}
+function field(label,id,val,type='text',ph=''){return `<label>${label}</label><input id="${id}" type="${type}" value="${esc(val)}" placeholder="${esc(ph)}">`}
+function bindTrip(){document.querySelectorAll('[data-trip]').forEach(el=>el.oninput=()=>{trip()[el.dataset.trip]=el.value;save();if(el.dataset.trip==='name'||el.dataset.trip==='start')render()})}
+function checklist(key,title){const t=trip();return `<div class="card"><h2>${title}</h2>${t[key].map(i=>`<div class="check"><input type="checkbox" ${i.done?'checked':''} onchange="toggleItem('${key}','${i.id}')"><span class="${i.done?'done':''}" style="flex:1">${esc(i.text)}</span><button class="danger" onclick="delItem('${key}','${i.id}')">Delete</button></div>`).join('')}<div class="row"><input id="new-${key}" placeholder="Add your own"><button onclick="addItem('${key}')">Add</button></div></div>`}
+window.toggleItem=(k,id)=>{const i=trip()[k].find(x=>x.id===id);i.done=!i.done;save();render()};
+window.delItem=(k,id)=>{trip()[k]=trip()[k].filter(x=>x.id!==id);save();render()};
+window.addItem=k=>{const v=$('#new-'+k).value.trim();if(v){trip()[k].push({id:uid(),text:v,done:false});save();render()}};
+function simpleList(key,title,fields){const t=trip();return `<div class="card"><h2>${title}</h2>${t[key].map(i=>`<div class="item"><b>${esc(i[fields[0].k]||'')}</b><div class="small">${fields.slice(1).map(f=>i[f.k]?esc(f.l)+': '+esc(i[f.k]):'').filter(Boolean).join('\n')}</div><button class="danger" onclick="delItem('${key}','${i.id}')">Delete</button></div>`).join('')||'<p class="muted">Nothing yet. Add your first one below.</p>'}${fields.map(f=>field(f.l,'f-'+key+'-'+f.k,'',f.type||'text')).join('')}<button onclick="addSimple('${key}','${fields.map(f=>f.k).join(',')}')">Add</button></div>`}
+window.addSimple=(k,keys)=>{const o={id:uid()};keys.split(',').forEach(x=>o[x]=$('#f-'+k+'-'+x).value.trim());if(Object.values(o).some(v=>v&&v!==o.id)){trip()[k].push(o);save();render()}};
+const VIEWS={};
+VIEWS.home=()=>{const t=trip(),d=daysTo(t.start),spent=sum(t.expenses.map(e=>e.amount));return `
+<div class="card"><h2>Your trips</h2><label>Open trip</label><select onchange="S.active=this.value;save();render()">${S.trips.map(x=>`<option value="${x.id}" ${x.id===t.id?'selected':''}>${esc(x.name)}${x.destination?' — '+esc(x.destination):''}</option>`).join('')}</select>
+<div class="row"><button onclick="newTrip()">＋ New trip</button><button class="secondary" onclick="duplicateTrip()">Copy trip (reusable)</button><button class="danger" onclick="deleteTrip()">Delete trip</button></div>
+<p class="muted">Trip types cover reusable, multiple destination, weekend getaway, road trip and international planners. Pick the type below and plan the same way.</p></div>
+<div class="card"><h2>${esc(t.name)}</h2><span class="badge">${d===null?'Set your start date':d>0?d+' days to go':d===0?'Trip starts today!':'Trip started / finished'}</span>
+<p class="total">${money(spent)} spent</p><p class="muted">Budget: ${t.totalBudget?money(t.totalBudget):'not set'} ${t.totalBudget?'• Left: '+money(t.totalBudget-spent):''}</p>
+<label>Trip name</label><input data-trip="name" value="${esc(t.name)}"><label>Destination(s)</label><input data-trip="destination" value="${esc(t.destination)}" placeholder="e.g. Lisbon, then Porto">
+<div class="row"><div><label>Start date</label><input type="date" data-trip="start" value="${esc(t.start)}"></div><div><label>End date</label><input type="date" data-trip="end" value="${esc(t.end)}"></div></div>
+<div class="row"><div><label>Currency symbol</label><input data-trip="currency" value="${esc(t.currency)}"></div><div><label>Total budget</label><input type="number" data-trip="totalBudget" value="${esc(t.totalBudget)}"></div></div>
+<div class="row"><div><label>Trip type</label><select data-trip="type">${['Holiday','Reusable template','Multiple destinations','Weekend getaway','Road trip','International'].map(x=>`<option ${t.type===x?'selected':''}>${x}</option>`).join('')}</select></div>
+<div><label>Travellers</label><input data-trip="travellers" value="${esc(t.travellers)}" placeholder="Names / number"></div></div></div>
+<div class="grid">
+<button class="tile" onclick="go('itinerary')"><b>🗓 Itinerary</b><span>Days, activities, daily plan</span></button>
+<button class="tile" onclick="go('budget')"><b>💰 Budget</b><span>Plan, track, split costs</span></button>
+<button class="tile" onclick="go('lists')"><b>✅ Lists</b><span>Packing, bookings, documents</span></button>
+<button class="tile" onclick="go('learn')"><b>📖 Learn</b><span>Guides, read offline</span></button>
+<button class="tile" onclick="go('more')"><b>✨ Keep Going</b><span>Savings, ideas, photo guides</span></button>
+<button class="tile" onclick="go('settings')"><b>📱 App & backup</b><span>Install, export, print</span></button></div>
+<div class="card"><h2>Install this app</h2><p class="muted"><b>Android:</b> tap Install if shown, or browser menu → Install app / Add to Home screen.<br><b>iPhone:</b> Share button → Add to Home Screen.<br>Open it once online. After that it works offline. Your data stays on this device only.</p><button id="installBtn" class="secondary" style="display:none">Install app</button></div>`};
+window.newTrip=()=>{const t=blankTrip('New trip');S.trips.push(t);S.active=t.id;save();render()};
+window.duplicateTrip=()=>{const c=JSON.parse(JSON.stringify(trip()));c.id=uid();c.name+=' (copy)';S.trips.push(c);S.active=c.id;save();render()};
+window.deleteTrip=()=>{if(S.trips.length<2)return alert('Keep at least one trip.');if(confirm('Delete this trip and its records on this device?')){S.trips=S.trips.filter(t=>t.id!==S.active);S.active=S.trips[0].id;save();render()}};
+VIEWS.itinerary=()=>{const t=trip();return `<div class="card"><h2>Itinerary by day</h2><p class="muted">Add each day, then activities with time, cost, place and notes.</p>
+${t.days.map((d,di)=>`<div class="item"><b>Day ${di+1}${d.date?' • '+esc(d.date):''} ${esc(d.title)}</b>
+${d.activities.map(a=>`<div class="check"><span style="flex:1"><b>${esc(a.time)} ${esc(a.name)}</b><div class="small">${[a.cost?money(a.cost):'',a.place,a.notes].filter(Boolean).map(esc).join(' • ')}</div></span><button class="danger" onclick="delAct('${d.id}','${a.id}')">Delete</button></div>`).join('')}
+<div class="row"><input id="at-${d.id}" placeholder="Time"><input id="an-${d.id}" placeholder="Activity"></div><div class="row"><input id="ac-${d.id}" type="number" placeholder="Cost"><input id="ap-${d.id}" placeholder="Place"></div><input id="ao-${d.id}" placeholder="Notes / booking ref"><button onclick="addAct('${d.id}')">Add activity</button> <button class="danger" onclick="delDay('${d.id}')">Delete day</button></div>`).join('')}
+<div class="row"><input id="dayDate" type="date"><input id="dayTitle" placeholder="Day title / city"></div><button onclick="addDay()">Add day</button></div>
+<div class="card"><h2>Daily planner</h2><label>Date</label><input type="date" value="${esc(t.daily.date)}" oninput="trip().daily.date=this.value;save()">
+${['top1','top2','top3'].map((k,i)=>`<label>Top ${i+1}</label><input value="${esc(t.daily[k])}" oninput="trip().daily.${k}=this.value;save()">`).join('')}
+<label>Notes</label><textarea oninput="trip().daily.notes=this.value;save()">${esc(t.daily.notes)}</textarea></div>
+${simpleList('ideas','Activities & attractions planner',[{k:'name',l:'Activity / attraction'},{k:'place',l:'Area'},{k:'cost',l:'Cost'},{k:'notes',l:'Why / booking needed'}])}`};
+window.addDay=()=>{trip().days.push({id:uid(),date:$('#dayDate').value,title:$('#dayTitle').value,activities:[]});save();render()};
+window.delDay=id=>{trip().days=trip().days.filter(d=>d.id!==id);save();render()};
+window.addAct=id=>{const d=trip().days.find(x=>x.id===id);const name=$('#an-'+id).value.trim();if(!name)return;d.activities.push({id:uid(),time:$('#at-'+id).value,name,cost:$('#ac-'+id).value,place:$('#ap-'+id).value,notes:$('#ao-'+id).value});save();render()};
+window.delAct=(did,aid)=>{const d=trip().days.find(x=>x.id===did);d.activities=d.activities.filter(a=>a.id!==aid);save();render()};
+VIEWS.budget=()=>{const t=trip(),spent=sum(t.expenses.map(e=>e.amount)),cats={};t.expenses.forEach(e=>cats[e.category]=(cats[e.category]||0)+Number(e.amount||0));
+return `<div class="card"><h2>Budget planner</h2>${t.budget.map((b,i)=>`<div class="row"><input value="${esc(b.name)}" oninput="trip().budget[${i}].name=this.value;save()"><input type="number" placeholder="Planned" value="${esc(b.planned)}" oninput="trip().budget[${i}].planned=this.value;save()"></div>`).join('')}
+<p class="total">Planned: ${money(sum(t.budget.map(b=>b.planned)))}</p><button class="secondary" onclick="trip().budget.push({name:'New category',planned:''});save();render()">Add category</button></div>
+<div class="card"><h2>Expense tracker</h2><p class="total">${money(spent)} spent</p>${Object.entries(cats).map(([k,v])=>`<p>${esc(k)}: <b>${money(v)}</b></p>`).join('')}
+${t.expenses.map(e=>`<div class="check"><span style="flex:1"><b>${esc(e.name)}</b> — ${money(e.amount)}<div class="small">${esc(e.category)} ${esc(e.date)} ${esc(e.paidBy?'• paid by '+e.paidBy:'')}</div></span><button class="danger" onclick="delItem('expenses','${e.id}')">Delete</button></div>`).join('')}
+${field('Expense','exName','')}${field('Amount','exAmt','','number')}<label>Category</label><select id="exCat">${t.budget.map(b=>`<option>${esc(b.name)}</option>`).join('')}<option>Other</option></select>${field('Date','exDate','','date')}${field('Paid by','exPaid','')}
+<button onclick="addExpense()">Add expense</button></div>
+<div class="card"><h2>Expense splitting</h2><label>Total cost</label><input id="splitTotal" type="number" oninput="calcSplit()"><label>Number of people</label><input id="splitPeople" type="number" value="2" min="1" oninput="calcSplit()"><p class="total" id="splitOut">${money(0)} each</p>
+<h3>Who paid what</h3><p class="muted">${(()=>{const p={};t.expenses.forEach(e=>{if(e.paidBy)p[e.paidBy]=(p[e.paidBy]||0)+Number(e.amount||0)});const n=Object.keys(p).length;if(!n)return 'Add “Paid by” on expenses and balances appear here.';const share=sum(Object.values(p))/n;return Object.entries(p).map(([k,v])=>esc(k)+' paid '+money(v)+' → '+(v-share>=0?'gets back '+money(v-share):'owes '+money(share-v))).join('<br>')})()}</p></div>`};
+window.addExpense=()=>{const name=$('#exName').value.trim(),amount=$('#exAmt').value;if(!name||!amount)return;trip().expenses.push({id:uid(),name,amount,category:$('#exCat').value,date:$('#exDate').value,paidBy:$('#exPaid').value.trim()});save();render()};
+window.calcSplit=()=>{const n=Math.max(1,Number($('#splitPeople').value||1));$('#splitOut').textContent=money(Number($('#splitTotal').value||0)/n)+' each'};
+VIEWS.lists=()=>{const t=trip();return `
+${simpleList('bookings','Flight & accommodation booking tracker',[{k:'name',l:'Booking (flight / stay / train)'},{k:'date',l:'Date & time'},{k:'ref',l:'Reference'},{k:'cost',l:'Cost'},{k:'notes',l:'Notes / cancellation terms'}])}
+${checklist('packing','Packing checklist')}${checklist('pretrip','Pre-trip preparation checklist')}${checklist('documents','Travel documents checklist')}
+<div class="card"><h2>Destination research</h2>${[['bestTime','Best time to go'],['stayArea','Best area to stay'],['transport','Getting around'],['food','Food to try / budget eats'],['free','Free & low-cost things'],['notes','Notes']].map(([k,l])=>`<label>${l}</label><textarea oninput="trip().research.${k}=this.value;save()">${esc(t.research[k])}</textarea>`).join('')}</div>
+${simpleList('stays','Accommodation comparison',[{k:'name',l:'Stay name'},{k:'price',l:'Total price'},{k:'area',l:'Area'},{k:'cancel',l:'Cancellation'},{k:'notes',l:'Pros / cons'}])}
+${simpleList('bucket','Travel bucket list',[{k:'name',l:'Place / experience'},{k:'notes',l:'Why / when'}])}
+${simpleList('emergency','Emergency contacts',[{k:'name',l:'Name / service'},{k:'phone',l:'Phone'},{k:'notes',l:'Notes'}])}`};
+function guideList(arr){return arr.map(g=>`<details><summary>${esc(g.title)}</summary><div class="guide">${esc(g.body)}</div></details>`).join('')}
+VIEWS.learn=()=>`<div class="card"><h2>Learn — read offline</h2><p class="muted">Budget Travel Planning Ebook, step-by-step trip planning, affordable flights and stays, realistic budget, destination research, mistakes to avoid, safety, tutorial guide and editing instructions. The tutorial is a step-by-step guide/script, not a recorded video.</p><input id="guideSearch" placeholder="Search guides" oninput="filterGuides(this.value)"></div><div id="guides">${guideList(window.BTP_CONTENT.learn)}</div>`;
+window.filterGuides=q=>{q=q.toLowerCase();$('#guides').innerHTML=guideList(window.BTP_CONTENT.learn.filter(g=>(g.title+g.body).toLowerCase().includes(q)))};
+VIEWS.more=()=>{const s=S.savings,done=s.ticks.filter(Boolean).length,total=52,saved=sum(s.months.map(m=>m.amount));
+return `<div class="card"><h2>Travel savings challenge</h2><p class="muted">52-week challenge: tick each week you save. Set your goal and watch progress.</p><label>Savings goal</label><input type="number" value="${esc(s.goal)}" oninput="S.savings.goal=this.value;save()">
+<p><b>${done} / 52 weeks</b></p><div class="progress"><i style="width:${done/52*100}%"></i></div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(52px,1fr));margin-top:12px">${Array.from({length:52},(_,i)=>`<button class="${s.ticks[i]?'':'secondary'}" onclick="S.savings.ticks[${i}]=!S.savings.ticks[${i}];save();render()">${i+1}</button>`).join('')}</div></div>
+<div class="card"><h2>Monthly travel savings tracker</h2><p class="total">${money(saved)} saved</p>${s.months.map((m,i)=>`<div class="check"><span style="flex:1"><b>${esc(m.month)}</b> — ${money(m.amount)}</span><button class="danger" onclick="S.savings.months.splice(${i},1);save();render()">Delete</button></div>`).join('')}
+<div class="row"><input id="svMonth" placeholder="Month"><input id="svAmt" type="number" placeholder="Amount saved"></div><button onclick="addSaving()">Add month</button></div>
+${checklist('deals','Travel deals & discount research checklist')}
+${checklist('pins','100+ Google Maps pins — save-it-yourself system')}
+<div class="card"><h2>Keep Going guides</h2><p class="muted">Reusable, multiple destination, weekend, road trip and international planners are trip types on Home. Below: photography guide, Lightroom preset <b>recipes</b> (written settings, not .dng/.xmp files), photo organisation, pins system and future trip ideas.</p></div>
+${guideList(window.BTP_CONTENT.keep)}
+${simpleList('future','Future trip ideas & inspiration',[{k:'name',l:'Idea / destination'},{k:'notes',l:'Why / rough budget / best season'}])}`};
+window.addSaving=()=>{const month=$('#svMonth').value.trim(),amount=$('#svAmt').value;if(month&&amount){S.savings.months.push({month,amount});save();render()}};
+VIEWS.settings=()=>`<div class="card"><h2>App, backup & privacy</h2><p class="muted">🔒 Everything you type stays on this device. No account, no server database, no analytics, no trackers. Export a backup before changing phones or clearing browser data.</p>
+<div class="row"><button onclick="exportBackup()">⬇ Export backup</button><button class="secondary" onclick="document.getElementById('importFile').click()">⬆ Import backup</button></div>
+<input id="importFile" type="file" accept="application/json" style="display:none" onchange="importBackup(this)">
+<p></p><button class="secondary" onclick="window.print()">🖨 Print / Save PDF</button>
+<h3>Install</h3><p class="muted"><b>Android:</b> browser menu → Install app / Add to Home screen.<br><b>iPhone:</b> Share → Add to Home Screen.<br>Open once online, then it works offline.</p>
+<h3>Honest labels</h3><p class="muted">Lightroom presets are written recipes. Google Maps pins are a save-it-yourself system. The tutorial is a guide/script. Canva and PDF versions remain in your bundle.</p></div>`;
+window.exportBackup=()=>{const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='budget-travel-planner-backup.json';a.click();URL.revokeObjectURL(a.href)};
+window.importBackup=input=>{const f=input.files[0];if(!f)return;f.text().then(txt=>{const data=JSON.parse(txt);if(!data.trips)throw 0;S=data;save();render();alert('Backup imported.')}).catch(()=>alert('That file is not a valid backup.'))};
+const NAV=[['home','🏠 Home'],['itinerary','🗓 Itinerary'],['budget','💰 Budget'],['lists','✅ Lists'],['learn','📖 Learn']];
+window.go=v=>{S.view=v;save();render();window.scrollTo(0,0)};
+function render(){$('#app').innerHTML=(VIEWS[S.view]||VIEWS.home)();bindTrip();$('#nav').innerHTML=NAV.map(([v,l])=>`<button class="${S.view===v||(v==='learn'&&S.view==='more')?'active':''}" onclick="go('${v}')">${l}</button>`).join('');setupInstall()}
+let deferredInstall=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;setupInstall()});
+function setupInstall(){const b=$('#installBtn');if(b&&deferredInstall){b.style.display='block';b.onclick=()=>deferredInstall.prompt()}}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+save();render();
+</script></body></html>
